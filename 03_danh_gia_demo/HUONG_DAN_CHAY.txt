@@ -5,6 +5,11 @@ Giải nén toàn bộ, mở VietJobs_IT.html bằng trình duyệt. Giao diện
 Mục tra cứu có sẵn 814 tin lịch sử. Mục phân tích dùng Random Forest 41 cây.
 Mục đánh giá dùng 1.102 tin có đủ nhãn. Danh sách tra cứu và tập đánh giá có mục đích khác nhau.
 
+Chọn Thử mô hình → Điền ví dụ Java. Xóa hoặc thay 2 ô cuối và nhấn Phân tích tin.
+Ưu tiên ô riêng (nhập kèm đơn vị), sau đó dò trong tin, chỉ dự đoán nhóm còn thiếu. Không yêu cầu kinh nghiệm là giá trị đã biết. Thỏa thuận là thiếu lương. Để kiểm tra trường thiếu, bỏ cả dòng tương ứng trong mô tả và yêu cầu.
+Ví dụ Java có 2 năm, lương thỏa thuận → giữ 2 năm, ước lượng trung điểm từ 12 triệu, điểm lớp 1 là 0,630. Không dự báo tiền lương chính xác. Nếu nhiều mức lương hoặc điều kiện phức tạp, kiểm tra đoạn trích, nhập giá trị đúng vào ô riêng.
+Nếu thiếu ngữ cảnh, bổ sung ít nhất 40 ký tự mô tả hoặc yêu cầu sau lọc và từ khóa CNTT. Không cần nhập mô tả khi cả hai ô đã đủ.
+
 2. HUẤN LUYỆN LẠI
 Môi trường đã dùng là Python 3.12.16 trên Linux x86-64. Để tái hiện, dùng Python 3.12 với các phiên bản trong requirements.txt. Mở terminal trong DACKHM và chạy từng lệnh sau.
 
@@ -25,8 +30,8 @@ Trên Colab, tải VietJobs.csv và VietJobs_IT.html vào thư mục làm việc
 
 3. DỮ LIỆU VÀ KẾT QUẢ
 Notebook ưu tiên lọc VietJobs.csv thành VietJobs_IT.csv. Nếu thiếu nguồn thì dùng bảng đã lọc. Khi thiếu cả hai, notebook cần Internet để tải dữ liệu.
-Mục 4 đánh giá 6 thuật toán trên cùng 5 lượt GroupKFold. Các dòng Ridge và các cấu hình rút gọn là đối chứng. IT_DanhGia.csv lưu dự đoán ngoài mẫu.
+Mục 4 đánh giá 6 thuật toán trên cùng 5 lượt GroupKFold. Dòng đa số và các cấu hình rút gọn là đối chứng. IT_DanhGia.csv lưu dự đoán ngoài mẫu.
 Mục 5 huấn luyện Random Forest trên toàn bộ dữ liệu, xuất VietJobs_IT.json và cập nhật mô hình, điểm số trong VietJobs_IT.html. Giữ HTML cùng thư mục vì notebook dùng trang này làm mẫu. Mở lại trang sau khi chạy. Muốn lưu kết quả cũ, chạy trên bản sao thư mục.
 Tài liệu Word ghi nhận lần chạy đã đóng gói. Khi đổi dữ liệu, phiên bản thư viện hoặc siêu tham số, hãy cập nhật báo cáo theo kết quả mới. Các phiên bản NumPy hoặc cách chia nhóm khác có thể làm thay đổi điểm.
 A = 1 khi yêu cầu kinh nghiệm tối đa 12 tháng. B = 1 khi trung điểm khoảng lương từ 12 triệu đồng. Mỗi tin chỉ được tính đúng đồng thời khi đúng cả A và B.
-Random Forest đúng 822/1.102 tin (74,59%). Khi bỏ 6 cờ thâm niên, đúng 656/1.102 tin (59,53%). Softmax đúng 833/1.102 tin (75,59%).
+Random Forest khi che thông tin đạt 818/1.102 nhãn A, 890/1.102 nhãn B, 656/1.102 cặp (59,53%). Softmax đạt 661/1.102 cặp (59,98%). Không cộng kết quả lấy trực tiếp vào chỉ số dự đoán.

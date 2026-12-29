@@ -5,10 +5,11 @@ Giải nén toàn bộ, mở VietJobs_IT.html bằng trình duyệt. Giao diện
 Mục tra cứu có sẵn 814 tin lịch sử. Mục phân tích dùng Random Forest 41 cây.
 Mục đánh giá dùng 1.102 tin có đủ nhãn. Danh sách tra cứu và tập đánh giá có mục đích khác nhau.
 
-Chọn Thử mô hình → Điền ví dụ Java. Xóa hoặc thay 2 ô cuối và nhấn Phân tích tin.
-Ưu tiên ô riêng (nhập kèm đơn vị), sau đó dò trong tin, chỉ dự đoán nhóm còn thiếu. Không yêu cầu kinh nghiệm là giá trị đã biết. Thỏa thuận là thiếu lương. Để kiểm tra trường thiếu, bỏ cả dòng tương ứng trong mô tả và yêu cầu.
-Ví dụ Java có 2 năm, lương thỏa thuận → giữ 2 năm, ước lượng trung điểm từ 12 triệu, điểm lớp 1 là 0,630. Không dự báo tiền lương chính xác. Nếu nhiều mức lương hoặc điều kiện phức tạp, kiểm tra đoạn trích, nhập giá trị đúng vào ô riêng.
-Nếu thiếu ngữ cảnh, bổ sung ít nhất 40 ký tự mô tả hoặc yêu cầu sau lọc và từ khóa CNTT. Không cần nhập mô tả khi cả hai ô đã đủ.
+Chọn Thử mô hình rồi bấm Điền ví dụ Java. Tin này yêu cầu 2 năm kinh nghiệm và để lương thỏa thuận. Bạn sẽ thấy 2 năm lấy từ tin gốc và nhóm lương có trung điểm từ 12 triệu đồng/tháng. Điểm lớp 1 của lương là 0,630.
+
+Để thử với tin khác, nhập chức danh, mô tả, yêu cầu và chọn các thông tin phù hợp. Nếu đã biết kinh nghiệm hoặc lương, nhập cả giá trị và đơn vị vào ô tương ứng. Khi bỏ trống một ô, VietJobs sẽ tìm thông tin trong nội dung tin trước khi dự đoán. Nếu cần sửa đoạn trích, hãy điền lại ô đó rồi bấm Phân tích tin.
+
+Nếu giao diện yêu cầu thêm thông tin, hãy bổ sung nhiệm vụ và kỹ năng. Sau khi lọc, mô tả và yêu cầu cần có tổng cộng ít nhất 40 ký tự và tin cần chứa từ khóa mô hình đã học.
 
 2. HUẤN LUYỆN LẠI
 Môi trường đã dùng là Python 3.12.16 trên Linux x86-64. Để tái hiện, dùng Python 3.12 với các phiên bản trong requirements.txt. Mở terminal trong DACKHM và chạy từng lệnh sau.

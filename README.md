@@ -1,6 +1,6 @@
 # VietJobs • Nhóm 11
 
-Phân loại yêu cầu kinh nghiệm và trung điểm khoảng lương của tin tuyển dụng CNTT bằng văn bản và dữ liệu bảng.
+VietJobs giúp sinh viên đọc nhanh tin tuyển dụng CNTT. Chẳng hạn, nếu tin đã ghi “2 năm kinh nghiệm” nhưng để lương thỏa thuận, ứng dụng giữ nguyên 2 năm và chỉ ước lượng nhóm lương.
 
 | Thư mục | Thành viên phụ trách | Ô trong notebook hoàn chỉnh |
 |---|---|---|
@@ -10,9 +10,13 @@ Phân loại yêu cầu kinh nghiệm và trung điểm khoảng lương của t
 
 ## Kiểm tra tin tuyển dụng
 
-Chọn **Điền ví dụ Java**. Hệ thống giữ nguyên trường đã nhập, sau đó dò văn bản và chỉ dùng Random Forest cho trường còn thiếu. Nếu cả hai trường đều có, hệ thống bỏ qua mô hình. Khi thử che thông tin, nhớ xóa cả giá trị trong mô tả và yêu cầu. “Không yêu cầu kinh nghiệm” là thông tin đã biết. “Thỏa thuận” là thiếu lương.
+Mở tệp HTML trong thư mục `03_danh_gia_demo`, chọn **Thử mô hình** rồi bấm **Điền ví dụ Java**. Thử thay đổi hai ô cuối và bấm **Phân tích tin**.
 
-Kết quả ước lượng phân nhóm theo hai ngưỡng (kinh nghiệm tối đa 12 tháng, trung điểm lương từ 12 triệu đồng/tháng). Kiểm tra lại đoạn trích khi tin có nhiều mức lương.
+- Nếu tin đã ghi đủ kinh nghiệm và lương, ứng dụng hiển thị cả hai và bỏ qua bước dự đoán.
+- Nếu bỏ trống một ô, ứng dụng tìm thông tin trong nội dung tin trước. Để thử dự đoán, bạn cần xóa thông tin đó ở cả phần mô tả và yêu cầu.
+- “Không yêu cầu kinh nghiệm” là câu trả lời rõ ràng. “Lương thỏa thuận” vẫn chưa cho biết mức lương.
+
+Mô hình phân nhóm theo hai mốc là 12 tháng kinh nghiệm và trung điểm lương 12 triệu đồng/tháng. Nếu tin có nhiều mức lương, hãy kiểm tra đoạn trích và nhập lại khoảng lương phù hợp vào ô riêng.
 
 [Báo cáo Word của nhóm](03_danh_gia_demo/Bao_Cao_VietJobs_Nhom11.docx)
 
@@ -30,7 +34,10 @@ Chọn DACKHM/VietJobs_IT.ipynb và Run All. Bản ghép chứa 18 ô theo đún
 
 CSV đã lọc đi kèm có 1.102 tin. Nếu muốn chạy lại từ nguồn, đặt VietJobs.csv trong DACKHM trước khi Run All. Có thể lấy tệp từ gói ngoại tuyến của nhóm hoặc [bản nguồn cố định](https://huggingface.co/datasets/dinhieufam/VietJobs/resolve/ea140511b77935704e93d21c2973b72f46d48902/VietJobs.csv). Xem DACKHM/README.txt sau khi ghép.
 
-Khi che thông tin, Random Forest đạt 74,23% ở kinh nghiệm, 80,76% ở nhóm lương và 59,53% ở cả hai (656/1.102 tin). Softmax đạt 59,98% đồng thời (661/1.102). Nhóm triển khai Random Forest vì hai nhãn tham gia chọn nhánh chung. Số liệu đánh giá chéo theo 5 lượt trên tin có nhãn bị che, không tính thông tin đọc trực tiếp.
+## Kết quả thử nghiệm
 
-Sau khi huấn luyện lại, kết quả mới nằm trong DACKHM. Nếu kết quả thay đổi, người phụ trách từng phần cập nhật bản CSV đã lọc ở phần 1, HTML, JSON, CSV đánh giá và báo cáo ở phần 3 tương ứng. Giữ thứ tự ô và lưu kết quả notebook tương ứng khi cập nhật.
+Nhóm chia 1.102 tin thành năm lượt đánh giá, giữ các tin gần giống nhau trong cùng một nhóm. Khi che thông tin cần dự đoán, Random Forest phân loại đúng 74,23% về kinh nghiệm và 80,76% về lương. Mô hình dự đoán đúng cả hai ở 656 tin (59,53%). Softmax đúng cả hai ở 661 tin (59,98%).
 
+Nhóm chọn Random Forest cho giao diện vì hai nhiệm vụ cùng quyết định cách chia nhánh. Các tỷ lệ trên chỉ tính phần dự đoán. Nhóm chưa kiểm chứng độ chính xác trên những tin thực sự để lương thỏa thuận.
+
+Sau khi chạy lại notebook, bạn có thể xem kết quả từng tin trong `DACKHM/IT_DanhGia.csv`.

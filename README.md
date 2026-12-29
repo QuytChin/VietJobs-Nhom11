@@ -14,7 +14,7 @@ Chọn **Điền ví dụ Java**. Hệ thống giữ nguyên trường đã nh�
 
 Kết quả ước lượng phân nhóm theo hai ngưỡng (kinh nghiệm tối đa 12 tháng, trung điểm lương từ 12 triệu đồng/tháng). Kiểm tra lại đoạn trích khi tin có nhiều mức lương.
 
-[Báo cáo Word của nhóm](03_danh_gia_demo/Bao_Cao_VietJobs_Nhom11_CaiTien.docx)
+[Báo cáo Word của nhóm](03_danh_gia_demo/Bao_Cao_VietJobs_Nhom11.docx)
 
 ## Chạy dự án
 

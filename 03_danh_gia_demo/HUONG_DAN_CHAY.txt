@@ -2,10 +2,10 @@ VIETJOBS • NHÓM 11 • HỌC MÁY
 
 1. CHẠY DEMO
 Giải nén toàn bộ, mở VietJobs_IT.html bằng trình duyệt. Giao diện chạy ngoại tuyến.
-Mục tra cứu có sẵn 814 tin lịch sử. Mục phân tích dùng Random Forest 41 cây.
+Mục tra cứu có sẵn 814 tin lịch sử. Mục phân tích dùng Random Forest 21 cây.
 Mục đánh giá dùng 1.102 tin có đủ nhãn. Danh sách tra cứu và tập đánh giá có mục đích khác nhau.
 
-Chọn Thử mô hình rồi bấm Điền ví dụ Java. Tin này yêu cầu 2 năm kinh nghiệm và để lương thỏa thuận. Bạn sẽ thấy 2 năm lấy từ tin gốc và nhóm lương có trung điểm từ 12 triệu đồng/tháng. Điểm lớp 1 của lương là 0,630.
+Chọn Thử mô hình rồi chọn lần lượt bốn tình huống. Mở Phiếu kết quả để phân biệt thông tin gốc với phần dự đoán.
 
 Để thử với tin khác, nhập chức danh, mô tả, yêu cầu và chọn các thông tin phù hợp. Nếu đã biết kinh nghiệm hoặc lương, nhập cả giá trị và đơn vị vào ô tương ứng. Khi bỏ trống một ô, VietJobs sẽ tìm thông tin trong nội dung tin trước khi dự đoán. Nếu cần sửa đoạn trích, hãy điền lại ô đó rồi bấm Phân tích tin.
 
@@ -35,4 +35,19 @@ Mục 4 đánh giá 6 thuật toán trên cùng 5 lượt GroupKFold. Dòng đa 
 Mục 5 huấn luyện Random Forest trên toàn bộ dữ liệu, xuất VietJobs_IT.json và cập nhật mô hình, điểm số trong VietJobs_IT.html. Giữ HTML cùng thư mục vì notebook dùng trang này làm mẫu. Mở lại trang sau khi chạy. Muốn lưu kết quả cũ, chạy trên bản sao thư mục.
 Tài liệu Word ghi nhận lần chạy đã đóng gói. Khi đổi dữ liệu, phiên bản thư viện hoặc siêu tham số, hãy cập nhật báo cáo theo kết quả mới. Các phiên bản NumPy hoặc cách chia nhóm khác có thể làm thay đổi điểm.
 A = 1 khi yêu cầu kinh nghiệm tối đa 12 tháng. B = 1 khi trung điểm khoảng lương từ 12 triệu đồng. Mỗi tin chỉ được tính đúng đồng thời khi đúng cả A và B.
-Random Forest khi che thông tin đạt 818/1.102 nhãn A, 890/1.102 nhãn B, 656/1.102 cặp (59,53%). Softmax đạt 661/1.102 cặp (59,98%). Không cộng kết quả lấy trực tiếp vào chỉ số dự đoán.
+
+
+Nhóm kiểm tra 117 cấu hình của sáu thuật toán. Mỗi lượt ngoài giữ riêng một tập kiểm tra và dùng ba lượt bên trong để chọn tham số. Quá trình chạy lại toàn bộ có thể mất nhiều phút trên CPU. Với 1.102 tin, Random Forest đạt 74,41% cho kinh nghiệm, 81,31% cho lương và 60,34% đúng cả hai. Rừng dùng chung hai nhãn được chọn cho giao diện gồm 21 cây, độ sâu tối đa 18, tối thiểu 2 mẫu mỗi lá. Đánh giá ngoài mẫu áp dụng cho quy trình chọn mô hình. Chưa xác nhận hiệu quả trên tin thực sự để lương thỏa thuận.
+
+| Tệp sau khi ghép | Mục đích |
+|---|---|
+| PhanBo.png, ThieuDuLieu.csv | Phân bố, ngoại lệ và số trường trống, gồm cả thống kê trước khi lọc |
+| TimThamSo.csv | 702 dòng kết quả. outer 1–5 là năm lượt ngoài, 0 là chọn cấu hình triển khai |
+| DanhGia5Luot.csv | Điểm đúng cặp train, validation, test và thời gian học theo giây |
+| ChiSoTungLop.csv | Precision, recall, F1 và số mẫu từng lớp |
+| IT_DanhGia.csv | Dự đoán ngoài mẫu theo mã tin |
+| KiemThu.csv, KiemThuJS.json | Kết quả của 20 ca kiểm thử trong Python và JavaScript |
+
+Để kiểm tra lại giao diện, mở terminal trong DACKHM rồi chạy node kiem_thu.js bằng Node.js 20 trở lên. Chỉ cần Node.js khi chạy bộ kiểm thử tự động. Chương trình chạy mã của trang HTML với trường nhập mô phỏng, đối chiếu với KiemThu.csv và ghi bốn phiếu SVG. Mở trực tiếp VietJobs_IT.html để thử trên trình duyệt. Ký hiệu G là gốc, D là dự đoán, T là thiếu ngữ cảnh, theo thứ tự kinh nghiệm rồi lương.
+
+Nếu thư mục DACKHM đã có báo cáo cũ mang tên khác, hãy dùng Bao_Cao_VietJobs_Nhom11.docx. Khi chạy lại với tệp gốc, sử dụng đúng phiên bản dữ liệu nêu trên để giữ nguyên mã tin.

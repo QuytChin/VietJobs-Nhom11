@@ -8,6 +8,8 @@ folders = ["01_du_lieu", "02_thuat_toan", "03_danh_gia_demo"]
 pieces = [root / f / (f + ".ipynb") for f in folders]
 assets = [root / folders[0] / "VietJobs_IT.csv", root / folders[0] / "requirements.txt"]
 assets += [root / folders[2] / f for f in ("VietJobs_IT.html","VietJobs_IT.json","IT_DanhGia.csv")]
+assets += [root / folders[0] / f for f in ('ThieuDuLieu.csv','PhanBo.png')]
+assets += [root / folders[2] / f for f in ['TimThamSo.csv', 'DanhGia5Luot.csv', 'ChiSoTungLop.csv', 'KiemThu.csv', 'KiemThu.json', 'KiemThuJS.json', 'kiem_thu.js']]
 missing = [str(p.relative_to(root)) for p in pieces + assets if not p.is_file()]
 if missing:
     raise SystemExit("Thiếu tệp. Hãy ghép đủ 3 nhánh trước. " + ", ".join(missing))

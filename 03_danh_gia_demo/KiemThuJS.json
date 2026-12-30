@@ -1,0 +1,142 @@
+[
+ [
+  "Đủ hai ô",
+  "GG",
+  "GG",
+  "2 năm",
+  "15–22 triệu"
+ ],
+ [
+  "Thiếu lương",
+  "GD",
+  "GD",
+  "2 năm",
+  "Trung điểm từ 12 triệu"
+ ],
+ [
+  "Thiếu kinh nghiệm",
+  "DG",
+  "DG",
+  "Tối đa 1 năm",
+  "15–22 triệu"
+ ],
+ [
+  "Trống cả hai",
+  "DD",
+  "DD",
+  "Tối đa 1 năm",
+  "Trung điểm từ 12 triệu"
+ ],
+ [
+  "Lương cơ bản",
+  "GG",
+  "GG",
+  "2 năm lập trình",
+  "Lương cơ bản 15 triệu"
+ ],
+ [
+  "Không yêu cầu sau dấu hai chấm",
+  "GG",
+  "GG",
+  "Kinh nghiệm: không yêu cầu",
+  "Mức lương: 10 triệu"
+ ],
+ [
+  "Khoảng VNĐ",
+  "GG",
+  "GG",
+  "Kinh nghiệm: 2 năm",
+  "Lương: 15.000.000 - 20.000.000 VNĐ"
+ ],
+ [
+  "Thử việc",
+  "DG",
+  "DG",
+  "Tối đa 1 năm",
+  "Lương 15 triệu"
+ ],
+ [
+  "Chỉ ghi kinh nghiệm",
+  "GD",
+  "GD",
+  "Từ 6 tháng kinh nghiệm",
+  "Trung điểm từ 12 triệu"
+ ],
+ [
+  "Chỉ ghi lương",
+  "DG",
+  "DG",
+  "Tối đa 1 năm",
+  "Lương cứng 9-11 triệu"
+ ],
+ [
+  "Phân biệt thưởng",
+  "GD",
+  "GD",
+  "Kinh nghiệm 3 năm",
+  "Trung điểm từ 12 triệu"
+ ],
+ [
+  "Ưu tiên ô riêng",
+  "GG",
+  "GG",
+  "1 năm",
+  "18 triệu"
+ ],
+ [
+  "Không yêu cầu",
+  "GD",
+  "GD",
+  "Không yêu cầu kinh nghiệm",
+  "Trung điểm từ 12 triệu"
+ ],
+ [
+  "Tiếng Anh",
+  "GG",
+  "GG",
+  "2 years of experience",
+  "Salary 1200 USD"
+ ],
+ [
+  "Số thập phân",
+  "GG",
+  "GG",
+  "1,5 năm kinh nghiệm",
+  "Lương 12,5 triệu"
+ ],
+ [
+  "Lương bằng 0",
+  "DD",
+  "DD",
+  "Tối đa 1 năm",
+  "Trung điểm từ 12 triệu"
+ ],
+ [
+  "Kinh nghiệm bằng 0",
+  "GD",
+  "GD",
+  "0 tháng",
+  "Trung điểm từ 12 triệu"
+ ],
+ [
+  "Không có nội dung",
+  "TT",
+  "TT",
+  "Bổ sung mô tả hoặc kỹ năng",
+  "Bổ sung mô tả hoặc kỹ năng"
+ ],
+ [
+  "Thiếu mô tả, có lương",
+  "TG",
+  "TG",
+  "Bổ sung mô tả hoặc kỹ năng",
+  "12 triệu"
+ ],
+ [
+  "Thiếu mô tả, có kinh nghiệm",
+  "GT",
+  "GT",
+  "2 năm",
+  "Bổ sung mô tả hoặc kỹ năng"
+ ]
+]

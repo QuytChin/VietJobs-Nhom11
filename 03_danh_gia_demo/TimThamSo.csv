@@ -1,0 +1,703 @@
+﻿outer,model,config,validation,selected
+1,KNN,"(3,)",0.49602207208253035,False
+1,KNN,"(5,)",0.5119376533320951,True
+1,KNN,"(7,)",0.5006113935904282,False
+1,KNN,"(11,)",0.5005843065326244,False
+1,KNN,"(15,)",0.49833608073491054,False
+1,KNN,"(21,)",0.5062571103526735,False
+1,Gaussian NB,"(1e-05,)",0.5118912183758599,False
+1,Gaussian NB,"(0.0001,)",0.5300511558434523,False
+1,Gaussian NB,"(0.001,)",0.5459473891945856,True
+1,Bernoulli NB,"(0.1,)",0.5731969693451897,True
+1,Bernoulli NB,"(0.5,)",0.5720554433377446,False
+1,Bernoulli NB,"(1,)",0.5709255260693583,False
+1,Bernoulli NB,"(2,)",0.5731930997655035,False
+1,Softmax,"(0.01, 60)",0.5357587858806776,False
+1,Softmax,"(0.01, 120)",0.5437107721359306,False
+1,Softmax,"(0.05, 60)",0.5641421528793542,False
+1,Softmax,"(0.05, 120)",0.5777669429546562,False
+1,Softmax,"(0.1, 60)",0.5777669429546562,False
+1,Softmax,"(0.1, 120)",0.5981789757996486,True
+1,Softmax,"(0.35, 60)",0.587967155007623,False
+1,Softmax,"(0.35, 120)",0.5856802334130466,False
+1,Decision Tree,"(5, 2)",0.5460286503679971,False
+1,Decision Tree,"(5, 4)",0.5460286503679971,False
+1,Decision Tree,"(5, 7)",0.546044128686742,True
+1,Decision Tree,"(5, 10)",0.5358284383150302,False
+1,Decision Tree,"(10, 2)",0.5221494741241207,False
+1,Decision Tree,"(10, 4)",0.5164921486228166,False
+1,Decision Tree,"(10, 7)",0.524436395718697,False
+1,Decision Tree,"(10, 10)",0.5266962302554696,False
+1,Decision Tree,"(15, 2)",0.5016793975838345,False
+1,Decision Tree,"(15, 4)",0.5062493711933009,False
+1,Decision Tree,"(15, 7)",0.5164998877821891,False
+1,Decision Tree,"(15, 10)",0.5289638039516148,False
+1,Decision Tree,"(20, 2)",0.49713651103217166,False
+1,Decision Tree,"(20, 4)",0.5051155843452284,False
+1,Decision Tree,"(20, 7)",0.5164998877821891,False
+1,Decision Tree,"(20, 10)",0.5289638039516148,False
+1,Random Forest,"(6, 2, 21)",0.5766486344253288,False
+1,Random Forest,"(6, 2, 41)",0.5834436163543916,False
+1,Random Forest,"(6, 2, 61)",0.5811721730785602,False
+1,Random Forest,"(6, 2, 81)",0.5766447648456425,False
+1,Random Forest,"(6, 2, 101)",0.5789200777011602,False
+1,Random Forest,"(6, 4, 21)",0.5675589917423168,False
+1,Random Forest,"(6, 4, 41)",0.5777592037952838,False
+1,Random Forest,"(6, 4, 61)",0.5754838909397662,False
+1,Random Forest,"(6, 4, 81)",0.5698188262790895,False
+1,Random Forest,"(6, 4, 101)",0.5709526131271621,False
+1,Random Forest,"(6, 7, 21)",0.5675628613220032,False
+1,Random Forest,"(6, 7, 41)",0.5652682005680543,False
+1,Random Forest,"(6, 7, 61)",0.5709448739677896,False
+1,Random Forest,"(6, 7, 81)",0.5743539736713799,False
+1,Random Forest,"(6, 7, 101)",0.5698188262790895,False
+1,Random Forest,"(6, 10, 21)",0.5584732186389914,False
+1,Random Forest,"(6, 10, 41)",0.5573549101096639,False
+1,Random Forest,"(6, 10, 61)",0.5618861879222679,False
+1,Random Forest,"(6, 10, 81)",0.5630199747703404,False
+1,Random Forest,"(6, 10, 101)",0.5618861879222679,False
+1,Random Forest,"(10, 2, 21)",0.5641731095168443,False
+1,Random Forest,"(10, 2, 41)",0.5846160989993266,False
+1,Random Forest,"(10, 2, 61)",0.5846160989993266,False
+1,Random Forest,"(10, 2, 81)",0.5846083598399541,False
+1,Random Forest,"(10, 2, 101)",0.5834745729918815,False
+1,Random Forest,"(10, 4, 21)",0.5732395347217385,False
+1,Random Forest,"(10, 4, 41)",0.5709680914459071,False
+1,Random Forest,"(10, 4, 61)",0.5789084689621014,False
+1,Random Forest,"(10, 4, 81)",0.5823136990860053,False
+1,Random Forest,"(10, 4, 101)",0.5879865029060544,False
+1,Random Forest,"(10, 7, 21)",0.5653146355242894,False
+1,Random Forest,"(10, 7, 41)",0.5800538645492327,False
+1,Random Forest,"(10, 7, 61)",0.583451355513764,False
+1,Random Forest,"(10, 7, 81)",0.5845851423618367,False
+1,Random Forest,"(10, 7, 101)",0.5823291774047503,False
+1,Random Forest,"(10, 10, 21)",0.5766563735847012,False
+1,Random Forest,"(10, 10, 41)",0.5755264563163149,False
+1,Random Forest,"(10, 10, 61)",0.5686966481700757,False
+1,Random Forest,"(10, 10, 81)",0.5686966481700758,False
+1,Random Forest,"(10, 10, 101)",0.5709680914459071,False
+1,Random Forest,"(14, 2, 21)",0.5800964299257815,False
+1,Random Forest,"(14, 2, 41)",0.5959384891613073,True
+1,Random Forest,"(14, 2, 61)",0.5936709154651622,False
+1,Random Forest,"(14, 2, 81)",0.5868643247970405,False
+1,Random Forest,"(14, 2, 101)",0.5845928815212091,False
+1,Random Forest,"(14, 4, 21)",0.5914149505080758,False
+1,Random Forest,"(14, 4, 41)",0.584604490260268,False
+1,Random Forest,"(14, 4, 61)",0.5789200777011602,False
+1,Random Forest,"(14, 4, 81)",0.5743694519901248,False
+1,Random Forest,"(14, 4, 101)",0.5766486344253288,False
+1,Random Forest,"(14, 7, 21)",0.5732279259826797,False
+1,Random Forest,"(14, 7, 41)",0.5777940300124601,False
+1,Random Forest,"(14, 7, 61)",0.5789394255995913,False
+1,Random Forest,"(14, 7, 81)",0.5766563735847012,False
+1,Random Forest,"(14, 7, 101)",0.5743887998885562,False
+1,Random Forest,"(14, 10, 21)",0.565295287625858,False
+1,Random Forest,"(14, 10, 41)",0.5675589917423168,False
+1,Random Forest,"(14, 10, 61)",0.5698381741775208,False
+1,Random Forest,"(14, 10, 81)",0.5641653703574717,False
+1,Random Forest,"(14, 10, 101)",0.5675628613220032,False
+1,Random Forest,"(18, 2, 21)",0.573247273881111,False
+1,Random Forest,"(18, 2, 41)",0.5823214382453779,False
+1,Random Forest,"(18, 2, 61)",0.5857266683692817,False
+1,Random Forest,"(18, 2, 81)",0.5845890119415229,False
+1,Random Forest,"(18, 2, 101)",0.5766408952659562,False
+1,Random Forest,"(18, 4, 21)",0.572121226192411,False
+1,Random Forest,"(18, 4, 41)",0.5687043873294483,False
+1,Random Forest,"(18, 4, 61)",0.5766486344253287,False
+1,Random Forest,"(18, 4, 81)",0.5687005177497619,False
+1,Random Forest,"(18, 4, 101)",0.5743771911494974,False
+1,Random Forest,"(18, 7, 21)",0.585730537948968,False
+1,Random Forest,"(18, 7, 41)",0.5823214382453777,False
+1,Random Forest,"(18, 7, 61)",0.5777862908530876,False
+1,Random Forest,"(18, 7, 81)",0.5732395347217385,False
+1,Random Forest,"(18, 7, 101)",0.5743810607291836,False
+1,Random Forest,"(18, 10, 21)",0.569842043757207,False
+1,Random Forest,"(18, 10, 41)",0.5698343045978346,False
+1,Random Forest,"(18, 10, 61)",0.5607446619148229,False
+1,Random Forest,"(18, 10, 81)",0.5675628613220032,False
+1,Random Forest,"(18, 10, 101)",0.5664252048942443,False
+2,KNN,"(3,)",0.5039431017002933,False
+2,KNN,"(5,)",0.5130366139629914,False
+2,KNN,"(7,)",0.5448484285636894,True
+2,KNN,"(11,)",0.5335028209235912,False
+2,KNN,"(15,)",0.5369119206271815,False
+2,KNN,"(21,)",0.5289715431109873,False
+2,Gaussian NB,"(1e-05,)",0.5198702916889167,False
+2,Gaussian NB,"(0.0001,)",0.544840689404317,False
+2,Gaussian NB,"(0.001,)",0.5618629704441503,True
+2,Bernoulli NB,"(0.1,)",0.5845193595071703,True
+2,Bernoulli NB,"(0.5,)",0.582247916231339,False
+2,Bernoulli NB,"(1,)",0.5799764729555076,False
+2,Bernoulli NB,"(2,)",0.5788426861074351,False
+2,Softmax,"(0.01, 60)",0.5402900636932816,False
+2,Softmax,"(0.01, 120)",0.5505018844853072,False
+2,Softmax,"(0.05, 60)",0.5777321167374799,False
+2,Softmax,"(0.05, 120)",0.5856763638333604,False
+2,Softmax,"(0.1, 60)",0.5856763638333604,False
+2,Softmax,"(0.1, 120)",0.5879478071091918,False
+2,Softmax,"(0.35, 60)",0.5902231199647094,True
+2,Softmax,"(0.35, 120)",0.5834242684559603,False
+2,Decision Tree,"(5, 2)",0.6049739577287114,False
+2,Decision Tree,"(5, 4)",0.6061077445767841,False
+2,Decision Tree,"(5, 7)",0.6140403829336057,True
+2,Decision Tree,"(5, 10)",0.5776895513609311,False
+2,Decision Tree,"(10, 2)",0.5448019936074544,False
+2,Decision Tree,"(10, 4)",0.5209924697979306,False
+2,Decision Tree,"(10, 7)",0.5402900636932817,False
+2,Decision Tree,"(10, 10)",0.5414470680194717,False
+2,Decision Tree,"(15, 2)",0.5243976999218345,False
+2,Decision Tree,"(15, 4)",0.5278029300457385,False
+2,Decision Tree,"(15, 7)",0.5414277201210405,False
+2,Decision Tree,"(15, 10)",0.5516472800724386,False
+2,Decision Tree,"(20, 2)",0.5175949788333991,False
+2,Decision Tree,"(20, 4)",0.5266730127773521,False
+2,Decision Tree,"(20, 7)",0.5414277201210405,False
+2,Decision Tree,"(20, 10)",0.5516472800724386,False
+2,Random Forest,"(6, 2, 21)",0.5947505281976272,False
+2,Random Forest,"(6, 2, 41)",0.5902076416459645,False
+2,Random Forest,"(6, 2, 61)",0.5879478071091918,False
+2,Random Forest,"(6, 2, 81)",0.5902231199647094,False
+2,Random Forest,"(6, 2, 101)",0.5947660065163722,False
+2,Random Forest,"(6, 4, 21)",0.5879478071091918,False
+2,Random Forest,"(6, 4, 41)",0.5788659035855525,False
+2,Random Forest,"(6, 4, 61)",0.5833971813981566,False
+2,Random Forest,"(6, 4, 81)",0.5788620340058662,False
+2,Random Forest,"(6, 4, 101)",0.5845348378259153,False
+2,Random Forest,"(6, 7, 21)",0.5856918421521055,False
+2,Random Forest,"(6, 7, 41)",0.5913491676534095,False
+2,Random Forest,"(6, 7, 61)",0.5890854635369506,False
+2,Random Forest,"(6, 7, 81)",0.5856957117317917,False
+2,Random Forest,"(6, 7, 101)",0.5879710245873093,False
+2,Random Forest,"(6, 10, 21)",0.5709216564896721,False
+2,Random Forest,"(6, 10, 41)",0.5720670520768034,False
+2,Random Forest,"(6, 10, 61)",0.5800112991726838,False
+2,Random Forest,"(6, 10, 81)",0.5743384953526347,False
+2,Random Forest,"(6, 10, 101)",0.5743307561932622,False
+2,Random Forest,"(10, 2, 21)",0.5981596279012174,False
+2,Random Forest,"(10, 2, 41)",0.5799958208539389,False
+2,Random Forest,"(10, 2, 61)",0.5867946723626879,False
+2,Random Forest,"(10, 2, 81)",0.5822672641297701,False
+2,Random Forest,"(10, 2, 101)",0.591356906812782,False
+2,Random Forest,"(10, 4, 21)",0.5833700943403527,False
+2,Random Forest,"(10, 4, 41)",0.5833933118184703,False
+2,Random Forest,"(10, 4, 61)",0.5822556553907114,False
+2,Random Forest,"(10, 4, 81)",0.5845270986665428,False
+2,Random Forest,"(10, 4, 101)",0.5811296077020114,False
+2,Random Forest,"(10, 7, 21)",0.5958920542050723,False
+2,Random Forest,"(10, 7, 41)",0.6004194624379899,True
+2,Random Forest,"(10, 7, 61)",0.5947621369366859,False
+2,Random Forest,"(10, 7, 81)",0.5970219714734585,False
+2,Random Forest,"(10, 7, 101)",0.5890777243775781,False
+2,Random Forest,"(10, 10, 21)",0.5947660065163722,False
+2,Random Forest,"(10, 10, 41)",0.5845464465649741,False
+2,Random Forest,"(10, 10, 61)",0.5868217594204918,False
+2,Random Forest,"(10, 10, 81)",0.5868178898408054,False
+2,Random Forest,"(10, 10, 101)",0.5777321167374799,False
+2,Random Forest,"(14, 2, 21)",0.5777282471577937,False
+2,Random Forest,"(14, 2, 41)",0.5981673670605899,False
+2,Random Forest,"(14, 2, 61)",0.5879555462685643,False
+2,Random Forest,"(14, 2, 81)",0.5834010509778428,False
+2,Random Forest,"(14, 2, 101)",0.5879439375295055,False
+2,Random Forest,"(14, 4, 21)",0.5720477041783721,False
+2,Random Forest,"(14, 4, 41)",0.5822595249703977,False
+2,Random Forest,"(14, 4, 61)",0.5879323287904468,False
+2,Random Forest,"(14, 4, 81)",0.5902076416459644,False
+2,Random Forest,"(14, 4, 101)",0.5936206109292409,False
+2,Random Forest,"(14, 7, 21)",0.5834087901372152,False
+2,Random Forest,"(14, 7, 41)",0.5743114082948311,False
+2,Random Forest,"(14, 7, 61)",0.5811296077020114,False
+2,Random Forest,"(14, 7, 81)",0.5879400679498193,False
+2,Random Forest,"(14, 7, 101)",0.5856841029927329,False
+2,Random Forest,"(14, 10, 21)",0.5754684126210211,False
+2,Random Forest,"(14, 10, 41)",0.5754529343022761,False
+2,Random Forest,"(14, 10, 61)",0.5675048176267093,False
+2,Random Forest,"(14, 10, 81)",0.5731776214467584,False
+2,Random Forest,"(14, 10, 101)",0.5765789819909761,False
+2,Random Forest,"(18, 2, 21)",0.5788620340058663,False
+2,Random Forest,"(18, 2, 41)",0.5777359863171663,False
+2,Random Forest,"(18, 2, 61)",0.5777205079984212,False
+2,Random Forest,"(18, 2, 81)",0.5811334772816976,False
+2,Random Forest,"(18, 2, 101)",0.587951676688878,False
+2,Random Forest,"(18, 4, 21)",0.5709100477506134,False
+2,Random Forest,"(18, 4, 41)",0.5879555462685643,False
+2,Random Forest,"(18, 4, 61)",0.5890932026963231,False
+2,Random Forest,"(18, 4, 81)",0.5890815939572643,False
+2,Random Forest,"(18, 4, 101)",0.5868140202611193,False
+2,Random Forest,"(18, 7, 21)",0.5879439375295055,False
+2,Random Forest,"(18, 7, 41)",0.5947543977773134,False
+2,Random Forest,"(18, 7, 61)",0.583404920557529,False
+2,Random Forest,"(18, 7, 81)",0.581137346861384,False
+2,Random Forest,"(18, 7, 101)",0.5799958208539389,False
+2,Random Forest,"(18, 10, 21)",0.5777514646359112,False
+2,Random Forest,"(18, 10, 41)",0.5822904816078877,False
+2,Random Forest,"(18, 10, 61)",0.5698072175400308,False
+2,Random Forest,"(18, 10, 81)",0.5732008389248759,False
+2,Random Forest,"(18, 10, 101)",0.5777359863171663,False
+3,KNN,"(3,)",0.4875283446712018,False
+3,KNN,"(5,)",0.5068027210884354,False
+3,KNN,"(7,)",0.47959183673469385,False
+3,KNN,"(11,)",0.5034013605442177,False
+3,KNN,"(15,)",0.5170068027210885,True
+3,KNN,"(21,)",0.5068027210884354,False
+3,Gaussian NB,"(1e-05,)",0.5192743764172336,False
+3,Gaussian NB,"(0.0001,)",0.5385487528344671,False
+3,Gaussian NB,"(0.001,)",0.5476190476190477,True
+3,Bernoulli NB,"(0.1,)",0.5714285714285714,False
+3,Bernoulli NB,"(0.5,)",0.5759637188208617,True
+3,Bernoulli NB,"(1,)",0.572562358276644,False
+3,Bernoulli NB,"(2,)",0.5736961451247166,False
+3,Softmax,"(0.01, 60)",0.5430839002267575,False
+3,Softmax,"(0.01, 120)",0.5657596371882085,False
+3,Softmax,"(0.05, 60)",0.5793650793650793,False
+3,Softmax,"(0.05, 120)",0.5941043083900226,False
+3,Softmax,"(0.1, 60)",0.5941043083900226,False
+3,Softmax,"(0.1, 120)",0.5963718820861678,True
+3,Softmax,"(0.35, 60)",0.5873015873015873,False
+3,Softmax,"(0.35, 120)",0.5850340136054422,False
+3,Decision Tree,"(5, 2)",0.5702947845804989,False
+3,Decision Tree,"(5, 4)",0.5691609977324262,False
+3,Decision Tree,"(5, 7)",0.5770975056689341,True
+3,Decision Tree,"(5, 10)",0.5759637188208617,False
+3,Decision Tree,"(10, 2)",0.5068027210884354,False
+3,Decision Tree,"(10, 4)",0.5340136054421769,False
+3,Decision Tree,"(10, 7)",0.5328798185941043,False
+3,Decision Tree,"(10, 10)",0.5272108843537415,False
+3,Decision Tree,"(15, 2)",0.49773242630385484,False
+3,Decision Tree,"(15, 4)",0.5022675736961452,False
+3,Decision Tree,"(15, 7)",0.5215419501133787,False
+3,Decision Tree,"(15, 10)",0.5249433106575964,False
+3,Decision Tree,"(20, 2)",0.4965986394557823,False
+3,Decision Tree,"(20, 4)",0.5045351473922903,False
+3,Decision Tree,"(20, 7)",0.5215419501133787,False
+3,Decision Tree,"(20, 10)",0.5249433106575964,False
+3,Random Forest,"(6, 2, 21)",0.5714285714285715,False
+3,Random Forest,"(6, 2, 41)",0.5725623582766439,False
+3,Random Forest,"(6, 2, 61)",0.5816326530612245,False
+3,Random Forest,"(6, 2, 81)",0.5793650793650793,False
+3,Random Forest,"(6, 2, 101)",0.5861678004535147,False
+3,Random Forest,"(6, 4, 21)",0.5804988662131519,False
+3,Random Forest,"(6, 4, 41)",0.5873015873015873,False
+3,Random Forest,"(6, 4, 61)",0.5816326530612245,False
+3,Random Forest,"(6, 4, 81)",0.5861678004535147,False
+3,Random Forest,"(6, 4, 101)",0.582766439909297,False
+3,Random Forest,"(6, 7, 21)",0.5691609977324262,False
+3,Random Forest,"(6, 7, 41)",0.5748299319727891,False
+3,Random Forest,"(6, 7, 61)",0.5759637188208616,False
+3,Random Forest,"(6, 7, 81)",0.5850340136054422,False
+3,Random Forest,"(6, 7, 101)",0.5839002267573696,False
+3,Random Forest,"(6, 10, 21)",0.5816326530612245,False
+3,Random Forest,"(6, 10, 41)",0.5816326530612245,False
+3,Random Forest,"(6, 10, 61)",0.5861678004535147,False
+3,Random Forest,"(6, 10, 81)",0.5895691609977324,False
+3,Random Forest,"(6, 10, 101)",0.590702947845805,False
+3,Random Forest,"(10, 2, 21)",0.582766439909297,False
+3,Random Forest,"(10, 2, 41)",0.5986394557823129,True
+3,Random Forest,"(10, 2, 61)",0.5929705215419501,False
+3,Random Forest,"(10, 2, 81)",0.5941043083900226,False
+3,Random Forest,"(10, 2, 101)",0.5963718820861678,False
+3,Random Forest,"(10, 4, 21)",0.5963718820861678,False
+3,Random Forest,"(10, 4, 41)",0.5918367346938775,False
+3,Random Forest,"(10, 4, 61)",0.5975056689342404,False
+3,Random Forest,"(10, 4, 81)",0.5918367346938775,False
+3,Random Forest,"(10, 4, 101)",0.5941043083900227,False
+3,Random Forest,"(10, 7, 21)",0.5691609977324262,False
+3,Random Forest,"(10, 7, 41)",0.5850340136054422,False
+3,Random Forest,"(10, 7, 61)",0.5748299319727891,False
+3,Random Forest,"(10, 7, 81)",0.5804988662131518,False
+3,Random Forest,"(10, 7, 101)",0.5748299319727891,False
+3,Random Forest,"(10, 10, 21)",0.572562358276644,False
+3,Random Forest,"(10, 10, 41)",0.5736961451247166,False
+3,Random Forest,"(10, 10, 61)",0.5861678004535147,False
+3,Random Forest,"(10, 10, 81)",0.5804988662131518,False
+3,Random Forest,"(10, 10, 101)",0.5804988662131519,False
+3,Random Forest,"(14, 2, 21)",0.5873015873015872,False
+3,Random Forest,"(14, 2, 41)",0.5918367346938775,False
+3,Random Forest,"(14, 2, 61)",0.5895691609977325,False
+3,Random Forest,"(14, 2, 81)",0.5918367346938775,False
+3,Random Forest,"(14, 2, 101)",0.5850340136054422,False
+3,Random Forest,"(14, 4, 21)",0.5895691609977325,False
+3,Random Forest,"(14, 4, 41)",0.5884353741496599,False
+3,Random Forest,"(14, 4, 61)",0.5963718820861678,False
+3,Random Forest,"(14, 4, 81)",0.5918367346938775,False
+3,Random Forest,"(14, 4, 101)",0.5839002267573696,False
+3,Random Forest,"(14, 7, 21)",0.5816326530612245,False
+3,Random Forest,"(14, 7, 41)",0.5816326530612245,False
+3,Random Forest,"(14, 7, 61)",0.5839002267573696,False
+3,Random Forest,"(14, 7, 81)",0.5884353741496599,False
+3,Random Forest,"(14, 7, 101)",0.5873015873015873,False
+3,Random Forest,"(14, 10, 21)",0.5895691609977324,False
+3,Random Forest,"(14, 10, 41)",0.590702947845805,False
+3,Random Forest,"(14, 10, 61)",0.5839002267573696,False
+3,Random Forest,"(14, 10, 81)",0.5850340136054422,False
+3,Random Forest,"(14, 10, 101)",0.5873015873015873,False
+3,Random Forest,"(18, 2, 21)",0.5748299319727891,False
+3,Random Forest,"(18, 2, 41)",0.5861678004535147,False
+3,Random Forest,"(18, 2, 61)",0.5873015873015873,False
+3,Random Forest,"(18, 2, 81)",0.5850340136054422,False
+3,Random Forest,"(18, 2, 101)",0.5907029478458049,False
+3,Random Forest,"(18, 4, 21)",0.5804988662131519,False
+3,Random Forest,"(18, 4, 41)",0.5918367346938775,False
+3,Random Forest,"(18, 4, 61)",0.5941043083900227,False
+3,Random Forest,"(18, 4, 81)",0.590702947845805,False
+3,Random Forest,"(18, 4, 101)",0.5907029478458049,False
+3,Random Forest,"(18, 7, 21)",0.5873015873015872,False
+3,Random Forest,"(18, 7, 41)",0.5884353741496599,False
+3,Random Forest,"(18, 7, 61)",0.5963718820861679,False
+3,Random Forest,"(18, 7, 81)",0.5861678004535147,False
+3,Random Forest,"(18, 7, 101)",0.5895691609977325,False
+3,Random Forest,"(18, 10, 21)",0.5770975056689343,False
+3,Random Forest,"(18, 10, 41)",0.5895691609977324,False
+3,Random Forest,"(18, 10, 61)",0.5873015873015873,False
+3,Random Forest,"(18, 10, 81)",0.5850340136054422,False
+3,Random Forest,"(18, 10, 101)",0.5850340136054422,False
+4,KNN,"(3,)",0.5192743764172336,False
+4,KNN,"(5,)",0.528344671201814,False
+4,KNN,"(7,)",0.5294784580498867,False
+4,KNN,"(11,)",0.5317460317460317,True
+4,KNN,"(15,)",0.526077097505669,False
+4,KNN,"(21,)",0.5226757369614513,False
+4,Gaussian NB,"(1e-05,)",0.5215419501133787,False
+4,Gaussian NB,"(0.0001,)",0.5476190476190476,False
+4,Gaussian NB,"(0.001,)",0.5634920634920635,True
+4,Bernoulli NB,"(0.1,)",0.5804988662131519,True
+4,Bernoulli NB,"(0.5,)",0.5736961451247166,False
+4,Bernoulli NB,"(1,)",0.5714285714285715,False
+4,Bernoulli NB,"(2,)",0.572562358276644,False
+4,Softmax,"(0.01, 60)",0.5600907029478458,False
+4,Softmax,"(0.01, 120)",0.5600907029478458,False
+4,Softmax,"(0.05, 60)",0.5873015873015872,False
+4,Softmax,"(0.05, 120)",0.6020408163265306,False
+4,Softmax,"(0.1, 60)",0.600907029478458,False
+4,Softmax,"(0.1, 120)",0.6111111111111112,True
+4,Softmax,"(0.35, 60)",0.608843537414966,False
+4,Softmax,"(0.35, 120)",0.6065759637188209,False
+4,Decision Tree,"(5, 2)",0.5918367346938775,False
+4,Decision Tree,"(5, 4)",0.5952380952380952,True
+4,Decision Tree,"(5, 7)",0.5850340136054422,False
+4,Decision Tree,"(5, 10)",0.5668934240362812,False
+4,Decision Tree,"(10, 2)",0.572562358276644,False
+4,Decision Tree,"(10, 4)",0.5566893424036281,False
+4,Decision Tree,"(10, 7)",0.5498866213151928,False
+4,Decision Tree,"(10, 10)",0.5408163265306122,False
+4,Decision Tree,"(15, 2)",0.5464852607709751,False
+4,Decision Tree,"(15, 4)",0.5294784580498866,False
+4,Decision Tree,"(15, 7)",0.5396825396825398,False
+4,Decision Tree,"(15, 10)",0.5408163265306122,False
+4,Decision Tree,"(20, 2)",0.5215419501133788,False
+4,Decision Tree,"(20, 4)",0.5272108843537415,False
+4,Decision Tree,"(20, 7)",0.5396825396825398,False
+4,Decision Tree,"(20, 10)",0.5408163265306122,False
+4,Random Forest,"(6, 2, 21)",0.5929705215419501,False
+4,Random Forest,"(6, 2, 41)",0.6009070294784581,False
+4,Random Forest,"(6, 2, 61)",0.5997732426303856,False
+4,Random Forest,"(6, 2, 81)",0.5952380952380952,False
+4,Random Forest,"(6, 2, 101)",0.5941043083900226,False
+4,Random Forest,"(6, 4, 21)",0.5839002267573695,False
+4,Random Forest,"(6, 4, 41)",0.590702947845805,False
+4,Random Forest,"(6, 4, 61)",0.5952380952380952,False
+4,Random Forest,"(6, 4, 81)",0.5929705215419501,False
+4,Random Forest,"(6, 4, 101)",0.5963718820861678,False
+4,Random Forest,"(6, 7, 21)",0.5952380952380952,False
+4,Random Forest,"(6, 7, 41)",0.5895691609977324,False
+4,Random Forest,"(6, 7, 61)",0.5963718820861678,False
+4,Random Forest,"(6, 7, 81)",0.5941043083900226,False
+4,Random Forest,"(6, 7, 101)",0.5918367346938775,False
+4,Random Forest,"(6, 10, 21)",0.5770975056689343,False
+4,Random Forest,"(6, 10, 41)",0.5873015873015873,False
+4,Random Forest,"(6, 10, 61)",0.5873015873015873,False
+4,Random Forest,"(6, 10, 81)",0.5907029478458049,False
+4,Random Forest,"(6, 10, 101)",0.5839002267573696,False
+4,Random Forest,"(10, 2, 21)",0.5952380952380952,False
+4,Random Forest,"(10, 2, 41)",0.5929705215419501,False
+4,Random Forest,"(10, 2, 61)",0.5986394557823129,False
+4,Random Forest,"(10, 2, 81)",0.6065759637188208,True
+4,Random Forest,"(10, 2, 101)",0.6020408163265306,False
+4,Random Forest,"(10, 4, 21)",0.5941043083900227,False
+4,Random Forest,"(10, 4, 41)",0.5861678004535147,False
+4,Random Forest,"(10, 4, 61)",0.5884353741496599,False
+4,Random Forest,"(10, 4, 81)",0.5895691609977324,False
+4,Random Forest,"(10, 4, 101)",0.5918367346938775,False
+4,Random Forest,"(10, 7, 21)",0.5975056689342404,False
+4,Random Forest,"(10, 7, 41)",0.5952380952380952,False
+4,Random Forest,"(10, 7, 61)",0.5997732426303855,False
+4,Random Forest,"(10, 7, 81)",0.5963718820861678,False
+4,Random Forest,"(10, 7, 101)",0.5952380952380952,False
+4,Random Forest,"(10, 10, 21)",0.5714285714285714,False
+4,Random Forest,"(10, 10, 41)",0.5793650793650793,False
+4,Random Forest,"(10, 10, 61)",0.582766439909297,False
+4,Random Forest,"(10, 10, 81)",0.5873015873015872,False
+4,Random Forest,"(10, 10, 101)",0.5884353741496599,False
+4,Random Forest,"(14, 2, 21)",0.6009070294784581,False
+4,Random Forest,"(14, 2, 41)",0.5929705215419502,False
+4,Random Forest,"(14, 2, 61)",0.6043083900226758,False
+4,Random Forest,"(14, 2, 81)",0.6031746031746031,False
+4,Random Forest,"(14, 2, 101)",0.6031746031746033,False
+4,Random Forest,"(14, 4, 21)",0.5929705215419501,False
+4,Random Forest,"(14, 4, 41)",0.6065759637188208,False
+4,Random Forest,"(14, 4, 61)",0.5952380952380952,False
+4,Random Forest,"(14, 4, 81)",0.6020408163265306,False
+4,Random Forest,"(14, 4, 101)",0.5986394557823129,False
+4,Random Forest,"(14, 7, 21)",0.6031746031746031,False
+4,Random Forest,"(14, 7, 41)",0.6020408163265306,False
+4,Random Forest,"(14, 7, 61)",0.5952380952380952,False
+4,Random Forest,"(14, 7, 81)",0.5952380952380952,False
+4,Random Forest,"(14, 7, 101)",0.5952380952380952,False
+4,Random Forest,"(14, 10, 21)",0.5736961451247166,False
+4,Random Forest,"(14, 10, 41)",0.5997732426303855,False
+4,Random Forest,"(14, 10, 61)",0.5929705215419501,False
+4,Random Forest,"(14, 10, 81)",0.5941043083900226,False
+4,Random Forest,"(14, 10, 101)",0.5895691609977324,False
+4,Random Forest,"(18, 2, 21)",0.5804988662131518,False
+4,Random Forest,"(18, 2, 41)",0.590702947845805,False
+4,Random Forest,"(18, 2, 61)",0.5997732426303855,False
+4,Random Forest,"(18, 2, 81)",0.5997732426303856,False
+4,Random Forest,"(18, 2, 101)",0.5963718820861678,False
+4,Random Forest,"(18, 4, 21)",0.5782312925170068,False
+4,Random Forest,"(18, 4, 41)",0.6020408163265306,False
+4,Random Forest,"(18, 4, 61)",0.5963718820861679,False
+4,Random Forest,"(18, 4, 81)",0.5975056689342404,False
+4,Random Forest,"(18, 4, 101)",0.5952380952380952,False
+4,Random Forest,"(18, 7, 21)",0.5941043083900227,False
+4,Random Forest,"(18, 7, 41)",0.5929705215419501,False
+4,Random Forest,"(18, 7, 61)",0.5873015873015873,False
+4,Random Forest,"(18, 7, 81)",0.5918367346938775,False
+4,Random Forest,"(18, 7, 101)",0.590702947845805,False
+4,Random Forest,"(18, 10, 21)",0.5804988662131519,False
+4,Random Forest,"(18, 10, 41)",0.582766439909297,False
+4,Random Forest,"(18, 10, 61)",0.5850340136054422,False
+4,Random Forest,"(18, 10, 81)",0.5804988662131519,False
+4,Random Forest,"(18, 10, 101)",0.5804988662131519,False
+5,KNN,"(3,)",0.4965986394557823,False
+5,KNN,"(5,)",0.5249433106575964,True
+5,KNN,"(7,)",0.5113378684807256,False
+5,KNN,"(11,)",0.5124716553287982,False
+5,KNN,"(15,)",0.5238095238095238,False
+5,KNN,"(21,)",0.5056689342403629,False
+5,Gaussian NB,"(1e-05,)",0.5181405895691611,False
+5,Gaussian NB,"(0.0001,)",0.526077097505669,False
+5,Gaussian NB,"(0.001,)",0.54421768707483,True
+5,Bernoulli NB,"(0.1,)",0.5850340136054422,False
+5,Bernoulli NB,"(0.5,)",0.5839002267573696,False
+5,Bernoulli NB,"(1,)",0.5839002267573696,False
+5,Bernoulli NB,"(2,)",0.5873015873015873,True
+5,Softmax,"(0.01, 60)",0.5340136054421769,False
+5,Softmax,"(0.01, 120)",0.5566893424036281,False
+5,Softmax,"(0.05, 60)",0.5714285714285714,False
+5,Softmax,"(0.05, 120)",0.5770975056689343,False
+5,Softmax,"(0.1, 60)",0.5770975056689343,False
+5,Softmax,"(0.1, 120)",0.5895691609977324,False
+5,Softmax,"(0.35, 60)",0.5839002267573696,False
+5,Softmax,"(0.35, 120)",0.5918367346938775,True
+5,Decision Tree,"(5, 2)",0.5725623582766439,False
+5,Decision Tree,"(5, 4)",0.5702947845804989,False
+5,Decision Tree,"(5, 7)",0.5680272108843537,False
+5,Decision Tree,"(5, 10)",0.5839002267573695,True
+5,Decision Tree,"(10, 2)",0.5340136054421769,False
+5,Decision Tree,"(10, 4)",0.5306122448979592,False
+5,Decision Tree,"(10, 7)",0.5317460317460319,False
+5,Decision Tree,"(10, 10)",0.5657596371882085,False
+5,Decision Tree,"(15, 2)",0.5102040816326531,False
+5,Decision Tree,"(15, 4)",0.5181405895691611,False
+5,Decision Tree,"(15, 7)",0.5272108843537415,False
+5,Decision Tree,"(15, 10)",0.5623582766439909,False
+5,Decision Tree,"(20, 2)",0.5056689342403629,False
+5,Decision Tree,"(20, 4)",0.5181405895691611,False
+5,Decision Tree,"(20, 7)",0.5272108843537415,False
+5,Decision Tree,"(20, 10)",0.5623582766439909,False
+5,Random Forest,"(6, 2, 21)",0.5691609977324263,False
+5,Random Forest,"(6, 2, 41)",0.5691609977324262,False
+5,Random Forest,"(6, 2, 61)",0.5736961451247165,False
+5,Random Forest,"(6, 2, 81)",0.5782312925170068,False
+5,Random Forest,"(6, 2, 101)",0.5782312925170068,False
+5,Random Forest,"(6, 4, 21)",0.5566893424036281,False
+5,Random Forest,"(6, 4, 41)",0.5634920634920635,False
+5,Random Forest,"(6, 4, 61)",0.572562358276644,False
+5,Random Forest,"(6, 4, 81)",0.5736961451247166,False
+5,Random Forest,"(6, 4, 101)",0.5770975056689343,False
+5,Random Forest,"(6, 7, 21)",0.5600907029478458,False
+5,Random Forest,"(6, 7, 41)",0.5736961451247166,False
+5,Random Forest,"(6, 7, 61)",0.5680272108843537,False
+5,Random Forest,"(6, 7, 81)",0.5680272108843538,False
+5,Random Forest,"(6, 7, 101)",0.5725623582766439,False
+5,Random Forest,"(6, 10, 21)",0.564625850340136,False
+5,Random Forest,"(6, 10, 41)",0.5612244897959183,False
+5,Random Forest,"(6, 10, 61)",0.5646258503401361,False
+5,Random Forest,"(6, 10, 81)",0.5691609977324263,False
+5,Random Forest,"(6, 10, 101)",0.5657596371882087,False
+5,Random Forest,"(10, 2, 21)",0.5714285714285714,False
+5,Random Forest,"(10, 2, 41)",0.5793650793650794,False
+5,Random Forest,"(10, 2, 61)",0.5770975056689343,False
+5,Random Forest,"(10, 2, 81)",0.5782312925170068,False
+5,Random Forest,"(10, 2, 101)",0.5759637188208617,False
+5,Random Forest,"(10, 4, 21)",0.5702947845804989,False
+5,Random Forest,"(10, 4, 41)",0.5770975056689343,False
+5,Random Forest,"(10, 4, 61)",0.5770975056689343,False
+5,Random Forest,"(10, 4, 81)",0.5748299319727891,False
+5,Random Forest,"(10, 4, 101)",0.5714285714285714,False
+5,Random Forest,"(10, 7, 21)",0.5714285714285714,False
+5,Random Forest,"(10, 7, 41)",0.5668934240362812,False
+5,Random Forest,"(10, 7, 61)",0.5770975056689343,False
+5,Random Forest,"(10, 7, 81)",0.5827664399092971,False
+5,Random Forest,"(10, 7, 101)",0.5748299319727891,False
+5,Random Forest,"(10, 10, 21)",0.5555555555555555,False
+5,Random Forest,"(10, 10, 41)",0.5680272108843538,False
+5,Random Forest,"(10, 10, 61)",0.5668934240362812,False
+5,Random Forest,"(10, 10, 81)",0.5634920634920635,False
+5,Random Forest,"(10, 10, 101)",0.5612244897959183,False
+5,Random Forest,"(14, 2, 21)",0.5714285714285715,False
+5,Random Forest,"(14, 2, 41)",0.5714285714285714,False
+5,Random Forest,"(14, 2, 61)",0.5759637188208617,False
+5,Random Forest,"(14, 2, 81)",0.5782312925170068,False
+5,Random Forest,"(14, 2, 101)",0.5691609977324263,False
+5,Random Forest,"(14, 4, 21)",0.582766439909297,False
+5,Random Forest,"(14, 4, 41)",0.5793650793650794,False
+5,Random Forest,"(14, 4, 61)",0.5804988662131519,False
+5,Random Forest,"(14, 4, 81)",0.5782312925170068,False
+5,Random Forest,"(14, 4, 101)",0.5793650793650793,False
+5,Random Forest,"(14, 7, 21)",0.5725623582766439,False
+5,Random Forest,"(14, 7, 41)",0.5816326530612246,False
+5,Random Forest,"(14, 7, 61)",0.5770975056689343,False
+5,Random Forest,"(14, 7, 81)",0.5759637188208617,False
+5,Random Forest,"(14, 7, 101)",0.5793650793650794,False
+5,Random Forest,"(14, 10, 21)",0.5691609977324263,False
+5,Random Forest,"(14, 10, 41)",0.5702947845804989,False
+5,Random Forest,"(14, 10, 61)",0.5646258503401361,False
+5,Random Forest,"(14, 10, 81)",0.5668934240362812,False
+5,Random Forest,"(14, 10, 101)",0.5691609977324263,False
+5,Random Forest,"(18, 2, 21)",0.5850340136054422,True
+5,Random Forest,"(18, 2, 41)",0.5782312925170068,False
+5,Random Forest,"(18, 2, 61)",0.5793650793650794,False
+5,Random Forest,"(18, 2, 81)",0.5759637188208617,False
+5,Random Forest,"(18, 2, 101)",0.5804988662131519,False
+5,Random Forest,"(18, 4, 21)",0.5793650793650793,False
+5,Random Forest,"(18, 4, 41)",0.5827664399092971,False
+5,Random Forest,"(18, 4, 61)",0.5770975056689343,False
+5,Random Forest,"(18, 4, 81)",0.5759637188208617,False
+5,Random Forest,"(18, 4, 101)",0.5793650793650793,False
+5,Random Forest,"(18, 7, 21)",0.554421768707483,False
+5,Random Forest,"(18, 7, 41)",0.5657596371882087,False
+5,Random Forest,"(18, 7, 61)",0.5702947845804989,False
+5,Random Forest,"(18, 7, 81)",0.5634920634920635,False
+5,Random Forest,"(18, 7, 101)",0.5782312925170068,False
+5,Random Forest,"(18, 10, 21)",0.5736961451247166,False
+5,Random Forest,"(18, 10, 41)",0.5668934240362812,False
+5,Random Forest,"(18, 10, 61)",0.5657596371882087,False
+5,Random Forest,"(18, 10, 81)",0.5702947845804989,False
+5,Random Forest,"(18, 10, 101)",0.5714285714285714,False
+0,KNN,"(3,)",0.49364954784188286,False
+0,KNN,"(5,)",0.5018387434348222,False
+0,KNN,"(7,)",0.5127083086522134,False
+0,KNN,"(11,)",0.5199596216877937,False
+0,KNN,"(15,)",0.5208407376693125,False
+0,KNN,"(21,)",0.5272010622754019,True
+0,Gaussian NB,"(1e-05,)",0.5345288867827667,False
+0,Gaussian NB,"(0.0001,)",0.5526744461556687,False
+0,Gaussian NB,"(0.001,)",0.562650554831576,True
+0,Bernoulli NB,"(0.1,)",0.5780811910121234,False
+0,Bernoulli NB,"(0.5,)",0.5780811910121233,False
+0,Bernoulli NB,"(1,)",0.5789869881135726,False
+0,Bernoulli NB,"(2,)",0.5798903171030289,True
+0,Softmax,"(0.01, 60)",0.5499052244994669,False
+0,Softmax,"(0.01, 120)",0.565325988232042,False
+0,Softmax,"(0.05, 60)",0.5807541563005962,False
+0,Softmax,"(0.05, 120)",0.5862012794692572,False
+0,Softmax,"(0.1, 60)",0.5862012794692572,False
+0,Softmax,"(0.1, 120)",0.5871095446826996,False
+0,Softmax,"(0.35, 60)",0.5916360620779529,True
+0,Softmax,"(0.35, 120)",0.5834764838289302,False
+0,Decision Tree,"(5, 2)",0.5416938158985902,False
+0,Decision Tree,"(5, 4)",0.5389714883702562,False
+0,Decision Tree,"(5, 7)",0.5426070173360187,True
+0,Decision Tree,"(5, 10)",0.5407880187971409,False
+0,Decision Tree,"(10, 2)",0.52359021442957,False
+0,Decision Tree,"(10, 4)",0.5199472811278284,False
+0,Decision Tree,"(10, 7)",0.5244984796430122,False
+0,Decision Tree,"(10, 10)",0.5317423883426133,False
+0,Decision Tree,"(15, 2)",0.49633978991430716,False
+0,Decision Tree,"(15, 4)",0.5009033289894562,False
+0,Decision Tree,"(15, 7)",0.5235754057576116,False
+0,Decision Tree,"(15, 10)",0.5235680014216325,False
+0,Decision Tree,"(20, 2)",0.5027124550803617,False
+0,Decision Tree,"(20, 4)",0.4981785333491292,False
+0,Decision Tree,"(20, 7)",0.5263002013979386,False
+0,Decision Tree,"(20, 10)",0.5235680014216325,False
+0,Random Forest,"(6, 2, 21)",0.5807615606365754,False
+0,Random Forest,"(6, 2, 41)",0.5734929708170438,False
+0,Random Forest,"(6, 2, 61)",0.5744037041424792,False
+0,Random Forest,"(6, 2, 81)",0.5789425620976978,False
+0,Random Forest,"(6, 2, 101)",0.5771284997828061,False
+0,Random Forest,"(6, 4, 21)",0.5716764403901592,False
+0,Random Forest,"(6, 4, 41)",0.5771284997828061,False
+0,Random Forest,"(6, 4, 61)",0.5744037041424791,False
+0,Random Forest,"(6, 4, 81)",0.5725871737155945,False
+0,Random Forest,"(6, 4, 101)",0.5753119693559215,False
+0,Random Forest,"(6, 7, 21)",0.5716764403901592,False
+0,Random Forest,"(6, 7, 41)",0.5753119693559214,False
+0,Random Forest,"(6, 7, 61)",0.5780293606602693,False
+0,Random Forest,"(6, 7, 81)",0.5771186273348339,False
+0,Random Forest,"(6, 7, 101)",0.5743962998065,False
+0,Random Forest,"(6, 10, 21)",0.5707632389527307,False
+0,Random Forest,"(6, 10, 41)",0.5698747186352329,False
+0,Random Forest,"(6, 10, 61)",0.5734905027050508,False
+0,Random Forest,"(6, 10, 81)",0.5689590490858113,False
+0,Random Forest,"(6, 10, 101)",0.5662367215574774,False
+0,Random Forest,"(10, 2, 21)",0.5825682186154879,False
+0,Random Forest,"(10, 2, 41)",0.5861988113572641,False
+0,Random Forest,"(10, 2, 61)",0.5862136200292225,False
+0,Random Forest,"(10, 2, 81)",0.5889137345496189,False
+0,Random Forest,"(10, 2, 101)",0.5871021403467204,False
+0,Random Forest,"(10, 4, 21)",0.5825706867274809,False
+0,Random Forest,"(10, 4, 41)",0.5807418157406311,False
+0,Random Forest,"(10, 4, 61)",0.5789277534257394,False
+0,Random Forest,"(10, 4, 81)",0.5825558780555227,False
+0,Random Forest,"(10, 4, 101)",0.5825608142795087,False
+0,Random Forest,"(10, 7, 21)",0.5698722505232398,False
+0,Random Forest,"(10, 7, 41)",0.5716764403901592,False
+0,Random Forest,"(10, 7, 61)",0.5707681751767169,False
+0,Random Forest,"(10, 7, 81)",0.5680409114243967,False
+0,Random Forest,"(10, 7, 101)",0.5707706432887099,False
+0,Random Forest,"(10, 10, 21)",0.5571688780950125,False
+0,Random Forest,"(10, 10, 41)",0.5744061722544722,False
+0,Random Forest,"(10, 10, 61)",0.5680532519843621,False
+0,Random Forest,"(10, 10, 81)",0.570773111400703,False
+0,Random Forest,"(10, 10, 101)",0.5771260316708131,False
+0,Random Forest,"(14, 2, 21)",0.5689565809738183,False
+0,Random Forest,"(14, 2, 41)",0.5780244244362833,False
+0,Random Forest,"(14, 2, 61)",0.5807442838526241,False
+0,Random Forest,"(14, 2, 81)",0.588921138885598,False
+0,Random Forest,"(14, 2, 101)",0.5852954823678079,False
+0,Random Forest,"(14, 4, 21)",0.5716715041661731,False
+0,Random Forest,"(14, 4, 41)",0.5671400505469336,False
+0,Random Forest,"(14, 4, 61)",0.5762202345693639,False
+0,Random Forest,"(14, 4, 81)",0.5889236069975912,False
+0,Random Forest,"(14, 4, 101)",0.5816698258500177,False
+0,Random Forest,"(14, 7, 21)",0.5744111084784583,False
+0,Random Forest,"(14, 7, 41)",0.574393831694507,False
+0,Random Forest,"(14, 7, 61)",0.577116159222841,False
+0,Random Forest,"(14, 7, 81)",0.5780293606602693,False
+0,Random Forest,"(14, 7, 101)",0.5807467519646172,False
+0,Random Forest,"(14, 10, 21)",0.5689689215337834,False
+0,Random Forest,"(14, 10, 41)",0.5707632389527307,False
+0,Random Forest,"(14, 10, 61)",0.5689541128618252,False
+0,Random Forest,"(14, 10, 81)",0.5671425186589266,False
+0,Random Forest,"(14, 10, 101)",0.5698549737392884,False
+0,Random Forest,"(18, 2, 21)",0.5988849070015401,True
+0,Random Forest,"(18, 2, 41)",0.5943633258302728,False
+0,Random Forest,"(18, 2, 61)",0.5870972041227343,False
+0,Random Forest,"(18, 2, 81)",0.5789376258737117,False
+0,Random Forest,"(18, 2, 101)",0.5825682186154879,False
+0,Random Forest,"(18, 4, 21)",0.5870897997867551,False
+0,Random Forest,"(18, 4, 41)",0.5898170635390751,False
+0,Random Forest,"(18, 4, 61)",0.5852757374718636,False
+0,Random Forest,"(18, 4, 81)",0.5889087983256328,False
+0,Random Forest,"(18, 4, 101)",0.5880079374481697,False
+0,Random Forest,"(18, 7, 21)",0.5725970461635668,False
+0,Random Forest,"(18, 7, 41)",0.5825682186154878,False
+0,Random Forest,"(18, 7, 61)",0.5825706867274809,False
+0,Random Forest,"(18, 7, 81)",0.5834740157169372,False
+0,Random Forest,"(18, 7, 101)",0.5834715476049441,False
+0,Random Forest,"(18, 10, 21)",0.5689590490858113,False
+0,Random Forest,"(18, 10, 41)",0.5716813766141453,False
+0,Random Forest,"(18, 10, 61)",0.5716789085021522,False
+0,Random Forest,"(18, 10, 81)",0.5725847056036015,False
+0,Random Forest,"(18, 10, 101)",0.5689541128618252,False

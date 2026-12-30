@@ -10,7 +10,7 @@ VietJobs giúp sinh viên đọc nhanh tin tuyển dụng CNTT. Chẳng hạn, n
 
 ## Kiểm tra tin tuyển dụng
 
-Mở tệp HTML trong thư mục `03_danh_gia_demo`, chọn **Thử mô hình** rồi bấm **Điền ví dụ Java**. Thử thay đổi hai ô cuối và bấm **Phân tích tin**.
+Mở tệp HTML trong thư mục `03_danh_gia_demo`, chọn **Thử mô hình** rồi bấm **Điền ví dụ Java**. Chọn một trong bốn tình huống, mở **Phiếu kết quả** hoặc tự nhập rồi bấm **Phân tích tin**.
 
 - Nếu tin đã ghi đủ kinh nghiệm và lương, ứng dụng hiển thị cả hai và bỏ qua bước dự đoán.
 - Nếu bỏ trống một ô, ứng dụng tìm thông tin trong nội dung tin trước. Để thử dự đoán, bạn cần xóa thông tin đó ở cả phần mô tả và yêu cầu.
@@ -34,10 +34,19 @@ Chọn DACKHM/VietJobs_IT.ipynb và Run All. Bản ghép chứa 18 ô theo đún
 
 CSV đã lọc đi kèm có 1.102 tin. Nếu muốn chạy lại từ nguồn, đặt VietJobs.csv trong DACKHM trước khi Run All. Có thể lấy tệp từ gói ngoại tuyến của nhóm hoặc [bản nguồn cố định](https://huggingface.co/datasets/dinhieufam/VietJobs/resolve/ea140511b77935704e93d21c2973b72f46d48902/VietJobs.csv). Xem DACKHM/README.txt sau khi ghép.
 
-## Kết quả thử nghiệm
+## Thực nghiệm và kiểm thử
 
-Nhóm chia 1.102 tin thành năm lượt đánh giá, giữ các tin gần giống nhau trong cùng một nhóm. Khi che thông tin cần dự đoán, Random Forest phân loại đúng 74,23% về kinh nghiệm và 80,76% về lương. Mô hình dự đoán đúng cả hai ở 656 tin (59,53%). Softmax đúng cả hai ở 661 tin (59,98%).
+Nhóm kiểm tra 117 cấu hình của sáu thuật toán. Mỗi lượt ngoài giữ riêng một tập kiểm tra và dùng ba lượt bên trong để chọn tham số. Quá trình chạy lại toàn bộ có thể mất nhiều phút trên CPU. Với 1.102 tin, Random Forest đạt 74,41% cho kinh nghiệm, 81,31% cho lương và 60,34% đúng cả hai. Rừng dùng chung hai nhãn được chọn cho giao diện gồm 21 cây, độ sâu tối đa 18, tối thiểu 2 mẫu mỗi lá. Đánh giá ngoài mẫu áp dụng cho quy trình chọn mô hình. Chưa xác nhận hiệu quả trên tin thực sự để lương thỏa thuận.
 
-Nhóm chọn Random Forest cho giao diện vì hai nhiệm vụ cùng quyết định cách chia nhánh. Các tỷ lệ trên chỉ tính phần dự đoán. Nhóm chưa kiểm chứng độ chính xác trên những tin thực sự để lương thỏa thuận.
+| Tệp sau khi ghép | Mục đích |
+|---|---|
+| PhanBo.png, ThieuDuLieu.csv | Phân bố, ngoại lệ và số trường trống, gồm cả thống kê trước khi lọc |
+| TimThamSo.csv | 702 dòng kết quả. outer 1–5 là năm lượt ngoài, 0 là chọn cấu hình triển khai |
+| DanhGia5Luot.csv | Điểm đúng cặp train, validation, test và thời gian học theo giây |
+| ChiSoTungLop.csv | Precision, recall, F1 và số mẫu từng lớp |
+| IT_DanhGia.csv | Dự đoán ngoài mẫu theo mã tin |
+| KiemThu.csv, KiemThuJS.json | Kết quả của 20 ca kiểm thử trong Python và JavaScript |
 
-Sau khi chạy lại notebook, bạn có thể xem kết quả từng tin trong `DACKHM/IT_DanhGia.csv`.
+Để kiểm tra lại giao diện, mở terminal trong DACKHM rồi chạy `node kiem_thu.js` bằng Node.js 20 trở lên. Chỉ cần Node.js khi chạy bộ kiểm thử tự động. Chương trình chạy mã của trang HTML với trường nhập mô phỏng, đối chiếu với KiemThu.csv và ghi bốn phiếu SVG. Mở trực tiếp VietJobs_IT.html để thử trên trình duyệt. Ký hiệu G là gốc, D là dự đoán, T là thiếu ngữ cảnh, theo thứ tự kinh nghiệm rồi lương.
+
+Nếu thư mục DACKHM đã có báo cáo cũ mang tên khác, hãy dùng **Bao_Cao_VietJobs_Nhom11.docx**. Khi chạy lại với tệp gốc, sử dụng đúng phiên bản dữ liệu nêu trên để giữ nguyên mã tin.

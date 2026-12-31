@@ -36,6 +36,24 @@ const execTest=()=>{
  assert.equal(analyze()[1][1],'Lương 15 triệu')
  assert.equal(read('Lương 0–15 triệu',1),'Lương 0-15 triệu')
  console.log('Đạt 7 kiểm tra bổ sung về lương.')
+ // Tin rút gọn chỉ được ước lượng khi có chức danh và đủ kỹ năng.
+ $('title').value='.NET Developers (All Level)'
+ $('req').value='Webform Winform MVC C#'
+ $('desc').value='';$('experience').value='';$('salary').value='UP TO $1500'
+ $('area').value='ha noi';$('type').value='toan thoi gian';$('en').value='0';$('sat').value='0'
+ assert.match(analyze()[0][0],/^RF tin ngắn/)
+ assert.equal(analyze()[1][1],'UP TO $1500')
+ $('title').value='Developers';$('req').value='MVC'
+ assert.equal(analyze()[0][0],'Thiếu dữ liệu')
+ $('example').click()
+ $('salary').value='';$('experience').value='5+ YOE in Java'
+ assert.match(analyze()[1][0],/^RF có kinh nghiệm/)
+ assert.equal(analyze()[1][1],'Trung điểm từ 12 triệu')
+ $('experience').value='Tối đa 5 năm'
+ assert.ok(!analyze()[1][0].startsWith('RF có kinh nghiệm'))
+ $('experience').value='5 năm';$('salary').value='8 triệu'
+ assert.equal(analyze()[1][1],'8 triệu')
+ console.log('Đạt 7 kiểm tra về tin ngắn và kinh nghiệm có sẵn.')
  fs.writeFileSync('KiemThuJS.json',JSON.stringify(rows,null,1))
 }
 eval(src+';\n('+execTest.toString()+')()')

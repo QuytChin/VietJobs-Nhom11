@@ -22,22 +22,19 @@ Mô hình phân nhóm theo hai mốc là 12 tháng kinh nghiệm và trung đi�
 
 ## Đọc ảnh tin tuyển dụng
 
-Nếu chỉ nhập văn bản, mở trực tiếp VietJobs_IT.html, không cần Internet hay khóa. Khi mở trực tiếp, bạn có thể xem trước ảnh. Để đọc chữ, mở terminal tại thư mục chứa HTML và chạy một trong hai cách sau. Trên Windows có thể thay python bằng py.
+Nếu chỉ nhập văn bản, mở VietJobs_IT.html trực tiếp. Để đọc ảnh, dùng Python 3.10 trở lên và chạy lệnh sau trong thư mục `03_danh_gia_demo` hoặc `DACKHM` sau khi ghép.
 
-1. Đọc trên máy. Cài Python 3.10 trở lên và Tesseract OCR, thêm thư mục chứa tesseract.exe vào PATH trên Windows. Kiểm tra bằng tesseract --list-langs. Nên có vie và eng cho tin tiếng Việt. Chạy `python doc_anh.py`. Chọn Tesseract trên máy rồi bấm Đọc trên máy. Chữ được đưa vào ô mô tả. Kiểm tra lại nội dung, bổ sung chức danh, địa điểm và hình thức trước khi phân tích.
-2. Đọc qua Gemini. Chạy `python doc_anh.py --gemini` rồi nhập khóa khi terminal hỏi. Có thể đặt GEMINI_API_KEY trước khi chạy. Không ghi khóa vào mã nguồn, ảnh hay README. Mặc định dùng gemini-3.1-flash-lite, có thể đổi bằng biến GEMINI_MODEL nếu tài khoản dùng mô hình khác hỗ trợ ảnh. Trang tự mở chọn sẵn Gemini qua Internet. Bấm Gửi ảnh tới Gemini để gửi ảnh đã nén đến Google. Che thông tin cá nhân trước. Có thể phát sinh phí hoặc giới hạn lượt. Kiểm tra các trường được điền, đặc biệt khi ảnh chứa nhiều vị trí.
+`python doc_anh.py --gemini`
 
-Trước khi gửi, trang thu cạnh dài của ảnh xuống tối đa 780 px, không phóng to ảnh nhỏ, rồi nén JPEG ở mức chất lượng 0,70. Máy chủ chờ Gemini 35 giây và mỗi lần gọi từ trang có giới hạn 45 giây. Nếu hết giờ, trang tự thử lại đúng một lần. Lần gửi lại có thể phát sinh phí. Những lỗi khác như sai khóa không kích hoạt gửi lại tự động.
+Nhập khóa Gemini API khi được hỏi hoặc đặt biến môi trường GEMINI_API_KEY. Không lưu khóa vào mã nguồn. Giữ terminal mở, nhấn Ctrl+C để dừng. Mô hình mặc định là gemini-3.1-flash-lite, có thể đổi bằng biến GEMINI_MODEL.
 
-Nếu Gemini vẫn lỗi, chọn OK để đọc lại ảnh gốc bằng Tesseract trên máy (cạnh dài tối đa 1.800 px, chất lượng 0,92) hoặc Hủy để giữ nguyên biểu mẫu. Bấm Bỏ ảnh để dừng chờ, thao tác này không thu hồi yêu cầu đã gửi tới Google. Tesseract cần cài đặt riêng. Nếu ảnh chứa nhiều chữ nhỏ, hãy cắt riêng từng tin để đọc rõ hơn.
+Trên trang tự mở, chọn, kéo thả hoặc dán ảnh PNG, JPEG, WebP tối đa 10 MB. Che thông tin cá nhân trước khi bấm Gửi ảnh tới Gemini. Khi gửi, trình duyệt nén ảnh JPEG chất lượng 0,90, cạnh dài tối đa 1.600 px. Ảnh được gửi tới Google và có thể phát sinh phí. Máy chủ chờ 35 giây, trình duyệt chờ 45 giây mỗi lần. Khi quá hạn, ứng dụng thử lại một lần và có thể phát sinh thêm phí. Bỏ ảnh dừng chờ nhưng không thu hồi yêu cầu đã gửi.
 
-Dùng trang 127.0.0.1 tự mở hoặc đường dẫn in trong terminal. Giữ cửa sổ lệnh mở và nhấn Ctrl+C để dừng. Nếu có khóa đã lưu bằng bản thử trước đây, hãy mở lại HTML cập nhật ở đúng vị trí cũ để xóa mục vj_gemini_key hoặc xóa dữ liệu trang trong trình duyệt.
-
-Chọn ảnh PNG, JPEG hoặc WebP tối đa 10 MB, kéo thả hoặc nhấp vào khung rồi dán bằng Ctrl+V. Xem trước chưa gửi ảnh. Sau khi đọc thành công, nội dung mới thay biểu mẫu cũ. Bấm Phân tích tin để giữ thông tin có sẵn và chỉ ước lượng trường còn thiếu. Kiểm tra trường trích từ ảnh trước khi tin vào nhãn “Tin gốc”. Random Forest vẫn dùng văn bản và bảng, không nhận điểm ảnh trực tiếp.
+Nếu đọc thất bại, biểu mẫu giữ nguyên. Hãy thử ảnh rõ chữ của một tin hoặc nhập tay. Kiểm tra lương, đơn vị và kinh nghiệm trước khi bấm Phân tích tin.
 
 ### Tự kiểm tra
 
-Dùng mau_ocr.jpg, ảnh minh họa dựng từ tin 17395, với Tesseract có eng. Kỳ vọng đọc được NodeJS, 2 năm và 15–25 triệu. Chạy `python kiem_thu_anh.py` để kiểm tra 9 ca, gồm OCR thật trên ảnh mẫu và phản hồi Gemini giả lập. Không cần khóa khi chạy kiểm thử. Các ca này không đo độ chính xác OCR trên tập tin thực tế. Chạy node kiem_thu_luong_anh.js để kiểm tra thêm 8 tình huống giao diện với mạng mô phỏng, gồm thử lại, đồng ý, từ chối và hủy. Bài kiểm tra riêng dùng Gemini thật qua máy chủ cục bộ đã nhận HTTP 200 ngay lượt đầu. Với ảnh mẫu 780 × 241 px, ứng dụng điền đúng NodeJS Developer, 2 năm và 15–25 triệu. Thử nghiệm này dùng mã JavaScript của trang với các phần tử biểu mẫu mô phỏng. Kết quả trên một ảnh không đại diện cho mọi tin.
+Chạy `python kiem_thu_anh.py` và `node kiem_thu_luong_anh.js` để kiểm tra máy chủ và giao diện bằng phản hồi giả lập. Không cần khóa thật. Có thể thử thủ công với mau_ocr.jpg, kỳ vọng NodeJS Developer, 2 năm và 15–25 triệu.
 
 ## Chạy dự án
 

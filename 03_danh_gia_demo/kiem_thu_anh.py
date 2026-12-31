@@ -27,7 +27,7 @@ class TestOCR(TestCase):
     def setUp(self):
         self.server.key = ""
 
-    def post(self, mode="local", image=IMAGE, origin=None):
+    def post(self, mode="gemini", image=IMAGE, origin=None):
         req = Request(self.url + "/ocr/" + mode, image, {
             "Content-Type": "image/jpeg", "Origin": origin or self.url})
         try:
@@ -36,11 +36,8 @@ class TestOCR(TestCase):
         except HTTPError as exc:
             return exc.code, json.load(exc)
 
-    def test_local_image(self):
-        status, data = self.post()
-        self.assertEqual(status, 200, data)
-        for word in ("NodeJS", "SQL", "2 years", "15", "25"):
-            self.assertIn(word, data["desc"])
+    def test_unknown_route(self):
+        self.assertEqual(self.post("local")[0], 403)
 
     @patch("doc_anh.urlopen", side_effect=app.URLError(TimeoutError()))
     def test_network_timeout(self, _):
@@ -78,9 +75,10 @@ class TestOCR(TestCase):
         send.return_value = BytesIO(b'{"candidates":[]}')
         self.assertEqual(self.post("gemini")[0], 422)
 
-    @patch("doc_anh.shutil.which", return_value=None)
-    def test_missing_engine(self, _):
-        self.assertEqual(self.post()[0], 400)
+    def test_empty_response(self):
+        self.server.key = "test-only"
+        with patch("doc_anh.gemini", return_value={}):
+            self.assertEqual(self.post()[0], 422)
 
 
 if __name__ == "__main__":

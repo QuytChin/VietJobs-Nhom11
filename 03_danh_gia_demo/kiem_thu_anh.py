@@ -42,6 +42,16 @@ class TestOCR(TestCase):
         for word in ("NodeJS", "SQL", "2 years", "15", "25"):
             self.assertIn(word, data["desc"])
 
+    @patch("doc_anh.urlopen", side_effect=app.URLError(TimeoutError()))
+    def test_network_timeout(self, _):
+        self.server.key = "test-only"
+        self.assertEqual(self.post("gemini")[0], 504)
+
+    @patch("doc_anh.urlopen", side_effect=TimeoutError())
+    def test_timeout(self, _):
+        self.server.key = "test-only"
+        self.assertEqual(self.post("gemini")[0], 504)
+
     def test_bad_image(self):
         self.assertEqual(self.post(image=b"broken")[0], 422)
 

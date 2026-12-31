@@ -142,9 +142,10 @@ for(const k of Object.keys(M.scores))row('results',[k,...Object.values(M.scores[
  function guide(){
    const cloud=mode.value==='gemini'
    run.textContent=cloud?'Gửi ảnh tới Gemini':'Đọc trên máy'
-   $('ocr-help').textContent=(cloud?'Ảnh sẽ được gửi tới Google khi bấm gửi. Hãy che dữ liệu cá nhân trước.':'Ảnh được đọc tại máy bằng Tesseract. Kiểm tra lại dấu tiếng Việt.')+
+   $('ocr-help').textContent=(cloud?'Ảnh nén (tối đa 780 px) sẽ gửi tới Google khi bạn bấm gửi. Nếu quá hạn, ứng dụng tự gửi lại một lần, có thể tính phí. Hãy che dữ liệu cá nhân trước.':'Ảnh được đọc tại máy bằng Tesseract. Kiểm tra lại dấu tiếng Việt.')+
      (server?'':' Mở terminal trong thư mục chứa HTML, chạy python doc_anh.py'+(cloud?' --gemini':'')+' rồi dùng trang tự mở để đọc ảnh.')
  }
+ if(server&&location.search==='?gemini')mode.value='gemini'
  mode.onchange=guide;guide()
  function discard(){
    controller?.abort();controller=null
@@ -177,31 +178,65 @@ for(const k of Object.keys(M.scores))row('results',[k,...Object.values(M.scores[
  box.onpaste=e=>{const file=e.clipboardData?.files[0];if(file){e.preventDefault();choose(file)}}
  $('form').addEventListener('reset',discard)
  $('form').addEventListener('input',()=>{if(controller)discard()})
+ async function readImage(task,cloud,attempt){
+   const canvas=document.createElement('canvas')
+   const limit=cloud?780:1800
+   const scale=Math.min(1,limit/Math.max(preview.naturalWidth,preview.naturalHeight))
+   canvas.width=Math.max(1,Math.round(preview.naturalWidth*scale))
+   canvas.height=Math.max(1,Math.round(preview.naturalHeight*scale))
+   const ctx=canvas.getContext('2d')
+   ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height)
+   ctx.drawImage(preview,0,0,canvas.width,canvas.height)
+   const body=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',cloud ? 0.70 : 0.92))
+   if(!body)throw Error('Không chuyển đổi được ảnh.')
+   if(task!==controller)return
+   const req=new AbortController()
+   const cancel=()=>req.abort()
+   task.signal.addEventListener('abort',cancel)
+   const timer=setTimeout(cancel,45000)
+   try{
+     const res=await fetch(cloud?'/ocr/gemini':'/ocr/local',{method:'POST',body,signal:req.signal})
+     if(res.status===504||res.status===408)throw new Error('Đã hết thời gian đọc ảnh.',{cause:'timeout'})
+     const info=await res.json()
+     if(!res.ok)throw Error(info.error||'Không đọc được ảnh.')
+     return info
+   }catch(e){
+     if(task!==controller)return
+     if(req.signal.aborted||e.cause==='timeout'){
+       if(cloud&&attempt===1){
+         msg.textContent='Gemini quá hạn. Đang thử lại lần 2/2…'
+         return readImage(task,true,2)
+       }
+       throw Error('Đã hết thời gian đọc ảnh.')
+     }
+     throw e
+   }finally{
+     clearTimeout(timer);task.signal.removeEventListener('abort',cancel)
+   }
+ }
  run.onclick=async()=>{
    if(!url||controller||!server)return
-   const task=controller=new AbortController(), cloud=mode.value==='gemini'
+   const task=controller=new AbortController()
+   let cloud=mode.value==='gemini'
    run.disabled=mode.disabled=true;msg.textContent='Đang đọc ảnh…'
-   const timer=setTimeout(()=>task.abort(),45000)
    try{
-     const canvas=document.createElement('canvas')
-     const scale=Math.min(1,1800/Math.max(preview.naturalWidth,preview.naturalHeight))
-     canvas.width=Math.max(1,Math.round(preview.naturalWidth*scale))
-     canvas.height=Math.max(1,Math.round(preview.naturalHeight*scale))
-     const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height)
-     ctx.drawImage(preview,0,0,canvas.width,canvas.height)
-     const body=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.92))
-     if(!body)throw Error('Không chuyển đổi được ảnh.')
-     const res=await fetch('/ocr/'+mode.value,{method:'POST',body,signal:task.signal})
-     const info=await res.json()
+     let info
+     try{info=await readImage(task,cloud,1)}
+     catch(e){
+       if(task!==controller)return
+       if(!cloud||!window.confirm('Gemini: '+e.message+'\nBạn có muốn đọc lại bằng Tesseract trên máy không?'))throw e
+       cloud=false;mode.value='local';guide()
+       msg.textContent='Đang đọc bằng Tesseract trên máy…'
+       info=await readImage(task,false,1)
+     }
      if(task!==controller)return
-     if(!res.ok)throw Error(info.error||'Không đọc được ảnh.')
      for(const id of ['title','desc','req','experience','salary'])$(id).value=info[id]||''
      for(const id of ['area','type'])$(id).value=Array.from($(id).options).some(o=>o.value===info[id])?info[id]:'khac'
      for(const id of ['en','sat'])$(id).value=info[id]==='1'?'1':'0'
      $('cases').value='';$('answer').replaceChildren()
      msg.textContent=(cloud?'Đã điền các trường từ Gemini.':'Đã chép chữ vào Mô tả ('+info.lang+'). Bổ sung chức danh, địa điểm và hình thức.')+' Kiểm tra lại rồi bấm Phân tích tin.'
    }catch(e){if(task===controller)msg.textContent=task.signal.aborted?'Đã hết thời gian đọc ảnh.':e.message}
-   finally{clearTimeout(timer);if(task===controller){controller=null;run.disabled=mode.disabled=false}}
+   finally{if(task===controller){controller=null;run.disabled=mode.disabled=false}}
  }
 })()
 </script>

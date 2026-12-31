@@ -10,7 +10,7 @@ import subprocess
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
@@ -28,7 +28,7 @@ def gemini(data, key):
     body = {"contents": [{"parts": [{"text": PROMPT}, {"inlineData": {
         "mimeType": "image/jpeg", "data": base64.b64encode(data).decode()}}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}
-    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
+    model = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
     if not re.fullmatch(r"[A-Za-z0-9._-]+", model):
         raise ValueError
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -68,7 +68,7 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self):
-        if self.headers.get("Host") != self.server.host or self.path not in ("/", "/VietJobs_IT.html"):
+        if self.headers.get("Host") != self.server.host or self.path not in ("/", "/?gemini", "/VietJobs_IT.html"):
             return self.send(404, {})
         self.send(200, (ROOT / "VietJobs_IT.html").read_bytes(), True)
 
@@ -95,7 +95,11 @@ class Handler(BaseHTTPRequestHandler):
             if not any(result.get(k) for k in ("title", "desc", "req", "experience", "salary")):
                 raise ValueError
         except HTTPError as exc:
-            return self.send(502, {"error": f"Gemini trả mã {exc.code}. Kiểm tra khóa, tên mô hình và hạn mức."})
+            return self.send(504 if exc.code in (408, 504) else 502, {"error": f"Gemini trả mã {exc.code}. Kiểm tra khóa, tên mô hình và hạn mức."})
+        except URLError as exc:
+            if isinstance(exc.reason, TimeoutError):
+                return self.send(504, {"error": "Gemini quá thời gian chờ."})
+            return self.send(502, {"error": "Không kết nối được Gemini."})
         except RuntimeError as exc:
             return self.send(400, {"error": str(exc)})
         except (TimeoutError, subprocess.TimeoutExpired):
@@ -114,7 +118,7 @@ if __name__ == "__main__":
     with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
         server.host = "127.0.0.1:" + str(server.server_port)
         server.key = key
-        link = "http://" + server.host + "/#model"
+        link = "http://" + server.host + ("/?gemini#model" if key else "/#model")
         print(link, flush=True)
         if not args.no_browser:
             webbrowser.open(link)

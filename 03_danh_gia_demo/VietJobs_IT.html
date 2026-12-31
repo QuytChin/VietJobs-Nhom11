@@ -75,12 +75,15 @@ $('cases').onchange=()=>{
  $('cases').value=String(i)
  $('form').requestSubmit()
 }
+const zeroSalary=s=>/[0-9]/.test(s)&&!/[1-9]/.test(s)
 function read(raw,i){
  const s=raw.normalize('NFC').replace(/[–—]/g,'-').replace(/₫/g,'đ')
  const key=s.split('').map(c=>c.toLowerCase().replace('đ','d').normalize('NFKD').replace(/[^\x00-\x7f]/g,'')||' ').join('')
  for(let pat of (i?M.patterns.slice(3):M.patterns.slice(0,3))){
- const match=new RegExp(pat,'m').exec(key)
- if(match)return s.slice(match.index,match.index+match[0].length).replace(/^[;\s]+/,'').trim()
+ for(const match of key.matchAll(new RegExp(pat,'gm'))){
+ if(i===1&&zeroSalary(match[0]))continue
+ return s.slice(match.index,match.index+match[0].length).replace(/^[;\s]+/,'').trim()
+ }
  }
 }
 function receipt(result){
@@ -101,7 +104,7 @@ function receipt(result){
 
 function analyze(){
  let raw=['req','desc','title'].map(val).join('\n')
- let known=['experience','salary'].map((id,i)=>(M.missing.includes(norm(val(id))) || (i===1 && ['0','0 0 trieu','0 trieu'].includes(norm(val(id)))))?read(raw,i):val(id).trim())
+ let known=['experience','salary'].map((id,i)=>(M.missing.includes(norm(val(id))) || (i===1 && zeroSalary(val(id))))?read(raw,i):val(id).trim())
  let result=known.map(v=>v?['Tin gốc',v]:null)
  if(known.every(Boolean))return result
  const [t,d,r]=['title','desc','req'].map(id=>clean(val(id))),g=[words(t),words(d+' '+r)],x=M.keys.map(([i,k])=>+g[i].has(k))
@@ -138,7 +141,7 @@ for(const k of Object.keys(M.scores))row('results',[k,...Object.values(M.scores[
  const server=location.protocol==='http:' && location.hostname==='127.0.0.1'
  try {localStorage.removeItem('vj_gemini_key')} catch {}
  let url='', controller=null
- $('ocr-help').textContent=server?'Khi bạn bấm gửi, ảnh sẽ được gửi tới Google. Hãy che thông tin cá nhân. Nếu quá hạn, ứng dụng thử lại một lần và có thể phát sinh thêm phí.':'Để đọc ảnh, chạy python doc_anh.py --gemini và dùng trang tự mở.'
+ $('ocr-help').textContent=server?'Khi bạn bấm gửi, ảnh sẽ được gửi tới Google. Hãy che thông tin cá nhân. Nếu quá hạn, ứng dụng thử lại một lần với ảnh tối đa 780 px và có thể phát sinh thêm phí.':'Để đọc ảnh, chạy python doc_anh.py --gemini và dùng trang tự mở.'
  function discard(){
    controller?.abort();controller=null
    if(url) URL.revokeObjectURL(url)
@@ -172,14 +175,14 @@ for(const k of Object.keys(M.scores))row('results',[k,...Object.values(M.scores[
  $('form').addEventListener('input',()=>{if(controller)discard()})
  async function readImage(task,attempt){
    const canvas=document.createElement('canvas')
-   const limit=1600
+   const limit=attempt===1?1600:780
    const scale=Math.min(1,limit/Math.max(preview.naturalWidth,preview.naturalHeight))
    canvas.width=Math.max(1,Math.round(preview.naturalWidth*scale))
    canvas.height=Math.max(1,Math.round(preview.naturalHeight*scale))
    const ctx=canvas.getContext('2d')
    ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height)
    ctx.drawImage(preview,0,0,canvas.width,canvas.height)
-   const body=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.90))
+   const body=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',attempt===1?0.90:0.70))
    if(!body)throw Error('Không chuyển đổi được ảnh.')
    if(task!==controller)return
    const req=new AbortController()
@@ -196,7 +199,7 @@ for(const k of Object.keys(M.scores))row('results',[k,...Object.values(M.scores[
      if(task!==controller)return
      if(req.signal.aborted||e.cause==='timeout'){
        if(attempt===1){
-         msg.textContent='Gemini quá hạn. Đang thử lại lần 2/2…'
+         msg.textContent='Gemini quá hạn. Đang thử lại lần 2/2 với ảnh nén tối đa 780 px…'
          return readImage(task,2)
        }
        throw Error('Đã hết thời gian đọc ảnh.')

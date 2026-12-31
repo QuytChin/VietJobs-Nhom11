@@ -28,9 +28,31 @@ Nếu chỉ nhập văn bản, mở VietJobs_IT.html trực tiếp. Để đọc
 
 Nhập khóa Gemini API khi được hỏi hoặc đặt biến môi trường GEMINI_API_KEY. Không lưu khóa vào mã nguồn. Giữ terminal mở, nhấn Ctrl+C để dừng. Mô hình mặc định là gemini-3.1-flash-lite, có thể đổi bằng biến GEMINI_MODEL.
 
-Trên trang tự mở, chọn, kéo thả hoặc dán ảnh PNG, JPEG, WebP tối đa 10 MB. Che thông tin cá nhân trước khi bấm Gửi ảnh tới Gemini. Khi gửi, trình duyệt nén ảnh JPEG chất lượng 0,90, cạnh dài tối đa 1.600 px. Ảnh được gửi tới Google và có thể phát sinh phí. Máy chủ chờ 35 giây, trình duyệt chờ 45 giây mỗi lần. Khi quá hạn, ứng dụng thử lại một lần và có thể phát sinh thêm phí. Bỏ ảnh dừng chờ nhưng không thu hồi yêu cầu đã gửi.
+Trên trang tự mở, chọn, kéo thả hoặc dán ảnh PNG, JPEG, WebP tối đa 10 MB. Che thông tin cá nhân trước khi bấm Gửi ảnh tới Gemini. Lần đầu, trình duyệt nén ảnh JPEG chất lượng 0,90, cạnh dài tối đa 1.600 px. Ảnh được gửi tới Google và có thể phát sinh phí. Máy chủ chờ 35 giây, trình duyệt chờ 45 giây mỗi lần. Khi quá hạn, ứng dụng nén lại từ ảnh gốc với cạnh dài tối đa 780 px, chất lượng 0,70 rồi thử thêm đúng một lần và có thể phát sinh thêm phí. Bỏ ảnh dừng chờ nhưng không thu hồi yêu cầu đã gửi.
 
 Nếu đọc thất bại, biểu mẫu giữ nguyên. Hãy thử ảnh rõ chữ của một tin hoặc nhập tay. Kiểm tra lương, đơn vị và kinh nghiệm trước khi bấm Phân tích tin.
+
+### Đối chiếu bốn ảnh tuyển dụng thật
+
+Máy chủ nhận phản hồi HTTP 200 từ Gemini cho cả bốn ảnh ngay lần đầu. Nhóm chạy mã JavaScript của trang với biểu mẫu mô phỏng và ảnh JPEG thật, sau đó đối chiếu với ô 17 của notebook. Kết quả trước khi sửa tay như sau.
+
+| Ảnh | Thông tin đọc từ ảnh | Kết quả phân tích |
+|---|---|---|
+| 01 · VTC | Tối thiểu 1 năm, 15–30 triệu + thưởng | Giữ cả hai, không gọi Random Forest |
+| 02 · transcosmos Java | 5+ năm Java, không nêu mức lương | Ước lượng trung điểm lương dưới 12 triệu đồng/tháng |
+| 03 · Ominext .NET | UP TO $1500, không nêu số năm | Giữ mức trần, yêu cầu thêm mô tả hoặc kỹ năng |
+| 04 · transcosmos Fresher | Thiếu cả hai | Ước lượng tối đa 1 năm và trung điểm lương dưới 12 triệu đồng/tháng |
+
+Ảnh 03 có dưới 40 ký tự mô tả và yêu cầu sau làm sạch. Chỉ bổ sung khi có thêm thông tin từ nhà tuyển dụng. Ở ảnh 04, hai tháng đào tạo không được tính là kinh nghiệm. Cả bốn ảnh đều phân luồng đúng theo hai trường, nhưng chưa có nhãn thật cho các giá trị thiếu. Đặc biệt, cần kiểm tra lại ước lượng lương của vị trí Senior/Lead với nhà tuyển dụng. Hãy xác nhận cả địa điểm và hình thức làm việc vì Gemini có thể tự điền khi ảnh không ghi rõ.
+
+Lương bằng 0 được coi là thiếu ở ô nhập, trong văn bản và khi nhận dữ liệu từ Gemini. Nếu còn mức hợp lệ trong tin, ứng dụng lấy mức đó trước khi dự đoán. Khoảng 0–15 triệu và kinh nghiệm 0 tháng vẫn được giữ. Chạy node kiem_thu.js để đối chiếu 20 ca và kiểm tra thêm 7 trường hợp biên về lương.
+
+Nguồn ảnh theo thứ tự 01–04
+
+- [VTC](https://vtc.org.vn/tin-tuc/tin-tuc/vtc-tuyen-lap-trinh-vien-front-end-back-end--20755)
+- [transcosmos Java](https://trans-tech.vn/careers/java-developer/)
+- [Ominext](https://vn.linkedin.com/posts/h%C3%A0-nguy%E1%BB%85n-b25828153_%F0%9D%91%89%F0%9D%91%96%F0%9D%91%92%F0%9D%91%90-%F0%9D%91%9B%F0%9D%91%94%F0%9D%91%9C%F0%9D%91%9B-%C4%91%F0%9D%91%9C%F0%9D%91%9B%F0%9D%91%94-%F0%9D%91%9B%F0%9D%91%94%E2%84%8E%F0%9D%91%96%F0%9D%91%92-activity-6557523871883460608-nys1)
+- [transcosmos Fresher](https://trans-tech.vn/careers/)
 
 ### Tự kiểm tra
 

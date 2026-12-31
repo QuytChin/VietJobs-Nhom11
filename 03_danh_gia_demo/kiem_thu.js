@@ -24,6 +24,18 @@ const execTest=()=>{
   rows.push([title,expected,got,...result.map(v=>v[1])])
   console.log(title,got,result.map(v=>v[1]).join(' | '))
  }
+ // Các kiểm tra biên bổ sung không thay đổi bộ 20 tin đối chiếu trong CSV.
+ for(const id of ['title','req','desc'])$(id).value=''
+ $('experience').value='0 tháng'
+ for(const s of ['0 triệu','Lương: 0 triệu','0,0 triệu','0 VND','0.000.000 đ']){
+  $('salary').value=s
+  $('req').value=s
+  assert.deepEqual(analyze(),[['Tin gốc','0 tháng'],['Thiếu dữ liệu','Bổ sung mô tả hoặc kỹ năng']])
+ }
+ $('req').value='Lương 0 triệu; Lương 15 triệu'
+ assert.equal(analyze()[1][1],'Lương 15 triệu')
+ assert.equal(read('Lương 0–15 triệu',1),'Lương 0-15 triệu')
+ console.log('Đạt 7 kiểm tra bổ sung về lương.')
  fs.writeFileSync('KiemThuJS.json',JSON.stringify(rows,null,1))
 }
 eval(src+';\n('+execTest.toString()+')()')

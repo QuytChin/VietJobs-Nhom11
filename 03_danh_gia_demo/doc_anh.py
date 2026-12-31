@@ -18,6 +18,10 @@ Trả về một đối tượng JSON. Các chuỗi title, desc, req, experience
 chức danh, mô tả, yêu cầu, kinh nghiệm, lương có trong ảnh. Dùng chuỗi rỗng khi thiếu.
 Giữ nguyên hai đầu khoảng lương, đơn vị, tiền thưởng và điều kiện kinh nghiệm.
 Trả về duy nhất một đối tượng JSON. Không suy đoán. Lương thỏa thuận để trống. Thử việc không phải kinh nghiệm.
+Giữ cả giới hạn UP TO, ký hiệu tiền tệ, số năm dạng YOE. Để trống salary nếu chỉ có
+thưởng, tháng 13, full salary, competitive salary hoặc mức bằng 0. Không suy ra
+kinh nghiệm từ Fresher, All Level hoặc thời gian đào tạo. Chép đủ kỹ năng và
+nội dung công việc nếu có, không thêm chi tiết ngoài ảnh.
 area là ha noi, ho chi minh, da nang hoặc khac. type là toan thoi gian, thuc tap,
 ban thoi gian hoặc khac. en và sat là 1 nếu yêu cầu tiếng Anh hoặc làm thứ Bảy
 tương ứng, mặc định 0. Không chép số điện thoại hay địa chỉ liên hệ."""
@@ -38,6 +42,9 @@ def gemini(data, key):
     result = json.loads(text)
     if not isinstance(result, dict):
         raise ValueError
+    salary = str(result.get("salary", ""))
+    if re.search(r"[0-9]", salary) and not re.search(r"[1-9]", salary):
+        result["salary"] = ""
     fields = ("title", "desc", "req", "experience", "salary", "area", "type", "en", "sat")
     return {k: str(result[k]).strip() for k in fields if isinstance(result.get(k), (str, int))}
 

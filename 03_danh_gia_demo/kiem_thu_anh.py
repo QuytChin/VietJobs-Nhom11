@@ -61,10 +61,10 @@ class TestOCR(TestCase):
     @patch("doc_anh.urlopen")
     def test_response(self, send):
         self.server.key = "test-only"
-        text = json.dumps({"title": "NodeJS Developer", "en": 1, "other": "skip"})
+        text = json.dumps({"title": "NodeJS Developer", "en": 1, "other": "skip", "salary": "0 triệu"})
         send.return_value = BytesIO(json.dumps({"candidates": [{"content": {
             "parts": [{"text": text}]}}]}).encode())
-        self.assertEqual(self.post("gemini"), (200, {"title": "NodeJS Developer", "en": "1"}))
+        self.assertEqual(self.post("gemini"), (200, {"title": "NodeJS Developer", "en": "1", "salary": ""}))
         req = send.call_args.args[0]
         self.assertNotIn("test-only", req.full_url)
         self.assertEqual(req.get_header("X-goog-api-key"), "test-only")

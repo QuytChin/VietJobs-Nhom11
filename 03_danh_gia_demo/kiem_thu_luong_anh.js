@@ -37,6 +37,7 @@ async function main(){
  assert.equal(r.title,ok?'NodeJS':'before')
  assert.equal(r.pay,ok?'15 - 30 triệu + Thưởng':'')
  assert.equal(r.exp,ok?'Tối thiểu 1 năm':'')
+ if(n===2)assert.deepEqual(r.dimensions[1],[780,241,.70])
  assert.deepEqual(r.dimensions[0],[1360,420,.90])
  }
  console.log('OK 8')

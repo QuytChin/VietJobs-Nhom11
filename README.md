@@ -20,9 +20,24 @@ Mô hình phân nhóm theo hai mốc là 12 tháng kinh nghiệm và trung đi�
 
 [Báo cáo Word của nhóm](03_danh_gia_demo/Bao_Cao_VietJobs_Nhom11.docx)
 
+## Đọc ảnh tin tuyển dụng
+
+Nếu chỉ nhập văn bản, mở trực tiếp VietJobs_IT.html, không cần Internet hay khóa. Khi mở trực tiếp, bạn có thể xem trước ảnh. Để đọc chữ, mở terminal tại thư mục chứa HTML và chạy một trong hai cách sau. Trên Windows có thể thay python bằng py.
+
+1. Đọc trên máy. Cài Python 3.10 trở lên và Tesseract OCR, thêm thư mục chứa tesseract.exe vào PATH trên Windows. Kiểm tra bằng tesseract --list-langs. Nên có vie và eng cho tin tiếng Việt. Chạy `python doc_anh.py`. Chọn Tesseract trên máy rồi bấm Đọc trên máy. Chữ được đưa vào ô mô tả. Kiểm tra lại nội dung, bổ sung chức danh, địa điểm và hình thức trước khi phân tích.
+2. Đọc qua Gemini. Chạy `python doc_anh.py --gemini` rồi nhập khóa khi terminal hỏi. Có thể đặt GEMINI_API_KEY trước khi chạy. Không ghi khóa vào mã nguồn, ảnh hay README. Mặc định dùng gemini-3.5-flash, có thể đổi bằng biến GEMINI_MODEL nếu tài khoản dùng mô hình khác hỗ trợ ảnh. Chọn Gemini qua Internet và bấm Gửi ảnh tới Gemini để gửi ảnh đã nén đến Google. Che thông tin cá nhân trước. Có thể phát sinh phí hoặc giới hạn lượt. Kiểm tra các trường được điền, đặc biệt khi ảnh chứa nhiều vị trí.
+
+Dùng trang 127.0.0.1 tự mở hoặc đường dẫn in trong terminal. Giữ cửa sổ lệnh mở và nhấn Ctrl+C để dừng. Nếu có khóa đã lưu bằng bản thử trước đây, hãy mở lại HTML cập nhật ở đúng vị trí cũ để xóa mục vj_gemini_key hoặc xóa dữ liệu trang trong trình duyệt.
+
+Chọn ảnh PNG, JPEG hoặc WebP tối đa 10 MB, kéo thả hoặc nhấp vào khung rồi dán bằng Ctrl+V. Xem trước chưa gửi ảnh. Sau khi đọc thành công, nội dung mới thay biểu mẫu cũ. Bấm Phân tích tin để giữ thông tin có sẵn và chỉ ước lượng trường còn thiếu. Kiểm tra trường trích từ ảnh trước khi tin vào nhãn “Tin gốc”. Random Forest vẫn dùng văn bản và bảng, không nhận điểm ảnh trực tiếp.
+
+### Tự kiểm tra
+
+Dùng mau_ocr.jpg, ảnh minh họa dựng từ tin 17395, với Tesseract có eng. Kỳ vọng đọc được NodeJS, 2 năm và 15–25 triệu. Chạy `python kiem_thu_anh.py` để kiểm tra 7 ca, gồm OCR thật trên ảnh mẫu và phản hồi Gemini giả lập. Không cần khóa khi chạy kiểm thử. Các ca này không đo độ chính xác OCR trên tập tin thực tế. Chưa kiểm chứng kết nối Gemini bằng khóa thật.
+
 ## Chạy dự án
 
-Mở trực tiếp `03_danh_gia_demo/VietJobs_IT.html` để demo ngoại tuyến. Để chạy Python, tại thư mục gốc của kho dùng Python 3.12 trong môi trường riêng.
+Mở trực tiếp `03_danh_gia_demo/VietJobs_IT.html` để demo nhập tay ngoại tuyến. Để chạy Python, tại thư mục gốc của kho dùng Python 3.12 trong môi trường riêng.
 
 ```bash
 python ghep_notebook.py

@@ -1,6 +1,10 @@
 // Mô phỏng DOM và mạng, chạy mã xử lý ảnh của HTML. Không gọi dịch vụ ngoài.
 const fs=require('fs'),assert=require('node:assert/strict')
-const source=fs.readFileSync('VietJobs_IT.html','utf8').split('<script>')[2].split('</script>')[0]
+const path=require('node:path')
+const file=name=>path.join(__dirname,name)
+const html=fs.existsSync(file('VietJobs_IT.html'))
+ ? file('VietJobs_IT.html') : file('../demo/VietJobs_IT.html')
+const source=fs.readFileSync(html,'utf8').split('<script>')[2].split('</script>')[0]
 async function test(sequence){
  const elements={},calls=[],choices=[],dimensions=[]
  const $=id=>elements[id]??={value:'',options:[],style:{},removeAttribute(){},replaceChildren(){},addEventListener(){},classList:{remove(){}}}

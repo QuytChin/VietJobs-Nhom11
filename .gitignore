@@ -5,3 +5,6 @@ VietJobs.csv
 __pycache__/
 ~$*
 .DS_Store
+.env
+03_danh_gia_demo/kiem_thu/KiemThuJS.json
+03_danh_gia_demo/kiem_thu/demo[0-3].svg

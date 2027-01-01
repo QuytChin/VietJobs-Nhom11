@@ -1,14 +1,20 @@
 """Chạy bằng python kiem_thu_anh.py. Không gửi dữ liệu ra Internet."""
 import json
+import sys
 from io import BytesIO
+from pathlib import Path
 from threading import Thread
 from unittest import TestCase, main
 from unittest.mock import patch
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
+
+HERE = Path(__file__).resolve().parent
+DEMO = HERE if (HERE / "doc_anh.py").is_file() else HERE.parent / "demo"
+sys.path.insert(0, str(DEMO))
 import doc_anh as app
 
-IMAGE = (app.ROOT / "mau_ocr.jpg").read_bytes()
+IMAGE = (HERE / "mau_ocr.jpg").read_bytes()
 
 
 class TestOCR(TestCase):
@@ -37,7 +43,7 @@ class TestOCR(TestCase):
             return exc.code, json.load(exc)
 
     def test_unknown_route(self):
-        self.assertEqual(self.post("local")[0], 403)
+        self.assertEqual(self.post("local", image=b"")[0], 403)
 
     @patch("doc_anh.urlopen", side_effect=app.URLError(TimeoutError()))
     def test_network_timeout(self, _):
@@ -53,7 +59,7 @@ class TestOCR(TestCase):
         self.assertEqual(self.post(image=b"broken")[0], 422)
 
     def test_origin(self):
-        self.assertEqual(self.post(origin="https://example.org")[0], 403)
+        self.assertEqual(self.post(image=b"", origin="https://example.org")[0], 403)
 
     def test_missing_key(self):
         self.assertEqual(self.post("gemini")[0], 400)
